@@ -1,0 +1,67 @@
+﻿
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+using VRC.Udon;
+using static VRC.SDKBase.VRCPlayerApi;
+
+namespace myro.utils
+{
+	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	public class MyRigidBodyBoneAttacher : ABodyAttachmentFixedUpdate
+	{
+		public HumanBodyBones BoneA;
+		public HumanBodyBones BoneB;
+		public float Lerp;
+
+		public override Vector3 GetTrackingPosition()
+		{
+			Vector3 bonePositionA = _player.GetBonePosition(BoneA);
+			Vector3 bonePositionB = _player.GetBonePosition(BoneB);
+
+			Vector3 position;
+			if (bonePositionA == Vector3.zero && bonePositionB == Vector3.zero)
+			{
+				position = Vector3.zero;
+			}
+			else if (bonePositionA == Vector3.zero)
+			{
+				position = bonePositionB;
+			}
+			else if (bonePositionB == Vector3.zero)
+			{
+				position = bonePositionA;
+			}
+			else
+			{
+				position = Vector3.Lerp(bonePositionA, bonePositionB, Lerp);
+			}
+			return position;
+		}
+
+		public override Quaternion GetTrackingRotation()
+		{
+			Quaternion boneQuaternionA = _player.GetBoneRotation(BoneA);
+			Quaternion boneQuaternionB = _player.GetBoneRotation(BoneB);
+
+			Quaternion quaternion;
+			if (boneQuaternionA == Quaternion.identity && boneQuaternionB == Quaternion.identity)
+			{
+				quaternion = Quaternion.identity;
+			}
+			else if (boneQuaternionA == Quaternion.identity)
+			{
+				quaternion = boneQuaternionB;
+			}
+			else if (boneQuaternionB == Quaternion.identity)
+			{
+				quaternion = boneQuaternionA;
+			}
+			else
+			{
+				quaternion = Quaternion.Lerp(boneQuaternionA, boneQuaternionB, Lerp);
+			}
+			return quaternion;
+		}
+	}
+}
