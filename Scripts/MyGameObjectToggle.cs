@@ -12,7 +12,6 @@ namespace myro.utils
 		OffByDefault
 	}
 
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyGameObjectToggle : AMyEvents
 	{
 		public EDefaultState DefaultState;

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyGameObjectToggle
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 2226722a84967004b9ead8c714c864a2,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 75d76b4d0dcff594a88f5baff22cbbce,
     type: 2}
   udonAssembly: 
   assemblyError: 

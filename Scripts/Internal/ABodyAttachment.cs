@@ -7,14 +7,21 @@ using static VRC.SDKBase.VRCPlayerApi;
 
 namespace myro.utils
 {
+	public enum EAttachTo
+	{
+		LocalPlayer,
+		Owner		
+	}
+
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public abstract class ABodyAttachment : UdonSharpBehaviour
 	{
 		public Vector3 OffsetTranslation;
 		public float OffsetDistance;
 		public bool ScaleToAvatar = true;
+		public EAttachTo AttachToPlayer;
 
-		protected VRCPlayerApi _player;
+		private VRCPlayerApi _player;
 		protected Vector3 _originalScale;
 		protected float _scaleMultiplier = 1.0f;
 
@@ -50,6 +57,18 @@ namespace myro.utils
 			if (player.isLocal)
 			{
 				UpdateScale();
+			}
+		}
+
+		protected VRCPlayerApi GetPlayer()
+		{
+			if (AttachToPlayer == EAttachTo.LocalPlayer)
+			{
+				return Networking.LocalPlayer;
+			}
+			else
+			{
+				return Networking.GetOwner(gameObject);
 			}
 		}
 

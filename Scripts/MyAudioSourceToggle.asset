@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyAudioSourceToggle
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 603b92f80e99bb44ca7d31c1eb5c235d,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: b8d63d5abf4376544afc9b67d8184669,
     type: 2}
   udonAssembly: 
   assemblyError: 

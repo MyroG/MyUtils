@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyLowFramerateTester
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: c0619ae60da30a94e882c43e43ab8440,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 5bfeb52afa396e9438dd3a672dbdfd7e,
     type: 2}
   udonAssembly: 
   assemblyError: 

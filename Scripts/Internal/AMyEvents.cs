@@ -14,7 +14,9 @@ namespace myro.utils
 		Trigger_LocalPlayerOnly,
 		Interact,
 		PlayerJoined,
-		PlayerJoined_LocalPlayerOnly
+		PlayerJoined_LocalPlayerOnly,
+		AvatarChanged,
+		AvatarChanged_LocalPlayerOnly,
 	}
 
 	public enum EEventName
@@ -23,6 +25,7 @@ namespace myro.utils
 		OnPlayerTriggerEnter,
 		OnPlayerTriggerExit,
 		OnPlayerJoined,
+		OnAvatarChanged,
 		Start
 	}
 
@@ -67,7 +70,25 @@ namespace myro.utils
 				Execute(EEventName.OnPlayerJoined);
 		}
 
-		protected abstract void OnInit();
-		protected abstract void Execute(EEventName eventName);
+		public override void OnAvatarChanged(VRCPlayerApi player)
+	{
+			if (EventType == EEventType.AvatarChanged || (player.isLocal && EventType == EEventType.AvatarChanged_LocalPlayerOnly))
+				ExecuteOnPlayer(EEventName.OnAvatarChanged, player);
+		}
+
+		protected virtual void OnInit()
+		{
+
+		}
+
+		protected virtual void Execute(EEventName eventName)
+		{
+
+		}
+
+		protected virtual void ExecuteOnPlayer(EEventName eventName, VRCPlayerApi player)
+		{
+
+		}
 	}
 }
