@@ -23,6 +23,8 @@ namespace myro.utils
 
 		private void OnDisable()
 		{
+			if (Networking.LocalPlayer == null) return;
+
 			Networking.LocalPlayer.SetManualAvatarScalingAllowed(true);
 			if (RevertToOriginalScaleWhenDisabled)
 			{

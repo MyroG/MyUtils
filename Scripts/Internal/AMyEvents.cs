@@ -17,6 +17,7 @@ namespace myro.utils
 		PlayerJoined_LocalPlayerOnly,
 		AvatarChanged,
 		AvatarChanged_LocalPlayerOnly,
+		OnEnable
 	}
 
 	public enum EEventName
@@ -37,13 +38,26 @@ namespace myro.utils
 
 		void Start()
 		{
-			OnInit();
+			if (EventType != EEventType.OnEnable)
+				OnInit(); //todo find a better solution
 
 			if (EventType == EEventType.Start)
 				Execute(EEventName.Start);
 
 			if (EventType != EEventType.Interact)
 				DisableInteractive = true;
+		}
+
+		private void OnEnable()
+		{
+			if (EventType == EEventType.OnEnable)
+				Execute(EEventName.OnPlayerTriggerEnter);
+		}
+
+		private void OnDisable()
+		{
+			if (EventType == EEventType.OnEnable)
+				Execute(EEventName.OnPlayerTriggerExit);
 		}
 
 		public override void OnPlayerTriggerEnter(VRCPlayerApi player)
