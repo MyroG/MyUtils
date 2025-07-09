@@ -14,12 +14,12 @@ namespace myro.utils
 
 		public override Vector3 GetTrackingPosition()
 		{
-			return _player.GetTrackingData(AttachToBone).position;
+			return GetPlayer().GetTrackingData(AttachToBone).position;
 		}
 
 		public override Quaternion GetTrackingRotation()
 		{
-			return _player.GetTrackingData(AttachToBone).rotation;
+			return GetPlayer().GetTrackingData(AttachToBone).rotation;
 		}
 	}
 }

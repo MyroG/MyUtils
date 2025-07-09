@@ -15,20 +15,23 @@ namespace myro.utils
 
 		public override Vector3 GetTrackingPosition()
 		{
-			Vector3 bonePosition = _player.GetBonePosition(AttachToBone);
+			VRCPlayerApi player = GetPlayer();
+			Vector3 bonePosition = player.GetBonePosition(AttachToBone);
 			if (bonePosition == Vector3.zero)
 			{
-				return _player.GetBonePosition(FallbackBone);
+				return player.GetBonePosition(FallbackBone);
 			}
 			return bonePosition;
 		}
 
 		public override Quaternion GetTrackingRotation()
 		{
-			Quaternion boneRotation = _player.GetBoneRotation(AttachToBone);
+			VRCPlayerApi player = GetPlayer();
+
+			Quaternion boneRotation = player.GetBoneRotation(AttachToBone);
 			if (boneRotation == Quaternion.identity)
 			{
-				boneRotation = _player.GetBoneRotation(FallbackBone);
+				boneRotation = player.GetBoneRotation(FallbackBone);
 			}
 			return boneRotation;
 		}

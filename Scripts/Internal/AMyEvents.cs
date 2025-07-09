@@ -15,6 +15,10 @@ namespace myro.utils
 		Interact,
 		PlayerJoined,
 		PlayerJoined_LocalPlayerOnly,
+		AvatarChanged,
+		AvatarChanged_LocalPlayerOnly,
+		OnEnable
+		PlayerJoined_LocalPlayerOnly,
 		PlayerRespawn,
 		PlayerRespawn_LocalPlayerOnly,
 
@@ -26,6 +30,7 @@ namespace myro.utils
 		OnPlayerTriggerEnter,
 		OnPlayerTriggerExit,
 		OnPlayerJoined,
+		OnAvatarChanged,
 		OnPlayerRespawn,
 		Start
 	}
@@ -38,13 +43,26 @@ namespace myro.utils
 
 		void Start()
 		{
-			OnInit();
+			if (EventType != EEventType.OnEnable)
+				OnInit(); //todo find a better solution
 
 			if (EventType == EEventType.Start)
 				Execute(EEventName.Start);
 
 			if (EventType != EEventType.Interact)
 				DisableInteractive = true;
+		}
+
+		private void OnEnable()
+		{
+			if (EventType == EEventType.OnEnable)
+				Execute(EEventName.OnPlayerTriggerEnter);
+		}
+
+		private void OnDisable()
+		{
+			if (EventType == EEventType.OnEnable)
+				Execute(EEventName.OnPlayerTriggerExit);
 		}
 
 		public override void OnPlayerTriggerEnter(VRCPlayerApi player)
@@ -83,5 +101,25 @@ namespace myro.utils
 		protected virtual void OnInitLate() { }
 		protected abstract void OnInit();
 		protected abstract void Execute(EEventName eventName);
+		public override void OnAvatarChanged(VRCPlayerApi player)
+	{
+			if (EventType == EEventType.AvatarChanged || (player.isLocal && EventType == EEventType.AvatarChanged_LocalPlayerOnly))
+				ExecuteOnPlayer(EEventName.OnAvatarChanged, player);
+		}
+
+		protected virtual void OnInit()
+		{
+
+		}
+
+		protected virtual void Execute(EEventName eventName)
+		{
+
+		}
+
+		protected virtual void ExecuteOnPlayer(EEventName eventName, VRCPlayerApi player)
+		{
+
+		}
 	}
 }

@@ -16,8 +16,9 @@ namespace myro.utils
 
 		public override Vector3 GetTrackingPosition()
 		{
-			Vector3 bonePositionA = _player.GetBonePosition(BoneA);
-			Vector3 bonePositionB = _player.GetBonePosition(BoneB);
+			VRCPlayerApi player = GetPlayer();
+			Vector3 bonePositionA = player.GetBonePosition(BoneA);
+			Vector3 bonePositionB = player.GetBonePosition(BoneB);
 
 			Vector3 position;
 			if (bonePositionA == Vector3.zero && bonePositionB == Vector3.zero)
@@ -41,8 +42,9 @@ namespace myro.utils
 
 		public override Quaternion GetTrackingRotation()
 		{
-			Quaternion boneQuaternionA = _player.GetBoneRotation(BoneA);
-			Quaternion boneQuaternionB = _player.GetBoneRotation(BoneB);
+			VRCPlayerApi player = GetPlayer();
+			Quaternion boneQuaternionA = player.GetBoneRotation(BoneA);
+			Quaternion boneQuaternionB = player.GetBoneRotation(BoneB);
 
 			Quaternion quaternion;
 			if (boneQuaternionA == Quaternion.identity && boneQuaternionB == Quaternion.identity)

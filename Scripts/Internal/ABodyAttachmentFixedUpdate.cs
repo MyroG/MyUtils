@@ -1,4 +1,5 @@
 ﻿
+using myro.utils;
 using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
@@ -50,7 +51,7 @@ namespace myro.utils
 
 		public void FixedUpdate()
 		{
-			if (!Utilities.IsValid(_player)) return;
+			_updateCalled = false;
 
 			_updateCalled = false;
 
