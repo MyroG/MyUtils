@@ -41,7 +41,7 @@ namespace myro.utils
 				AudioSourceInstance.gameObject.SetActive(state);
 				AudioSourceInstance.mute = !state;
 				_currentState = state;
-			}
+			} 
 		}
 	}
 }

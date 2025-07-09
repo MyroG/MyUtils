@@ -16,6 +16,7 @@ namespace myro.utils
 	public class MyGameObjectToggle : AMyEvents
 	{
 		public EDefaultState DefaultState;
+		public bool DelayInitialisation;
 		public GameObject[] GameObjects;
 
 		protected override void Execute(EEventName eventName)
@@ -40,11 +41,26 @@ namespace myro.utils
 
 		protected override void OnInit()
 		{
+			if (DelayInitialisation) return;
 			if (DefaultState == EDefaultState.OnByDefault)
 			{
 				SetState(true);
 			}
 			else if(DefaultState == EDefaultState.OffByDefault)
+			{
+				SetState(false);
+			}
+		}
+
+		protected override void OnInitLate()
+		{
+			if (!DelayInitialisation) return;
+
+			if (DefaultState == EDefaultState.OnByDefault)
+			{
+				SetState(true);
+			}
+			else if (DefaultState == EDefaultState.OffByDefault)
 			{
 				SetState(false);
 			}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyBoneAttacher
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: d17a2ac130b0e4f48b1476b2aa7a26be,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 7e4fc0b7411c8b541b5a6e2b4713d84c,
     type: 2}
   udonAssembly: 
   assemblyError: 

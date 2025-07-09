@@ -13,6 +13,7 @@ namespace myro.utils
 		private Rigidbody _rb;
 		private Vector3 _lastHighVelocity;
 		private Vector3 _lastPosition;
+		private bool _updateCalled;
 
 		public override void OnInit()
 		{
@@ -51,6 +52,8 @@ namespace myro.utils
 		{
 			if (!Utilities.IsValid(_player)) return;
 
+			_updateCalled = false;
+
 			Vector3 bonePosition = GetTrackingPosition();
 			Quaternion boneRotation = GetTrackingRotation();
 
@@ -62,11 +65,15 @@ namespace myro.utils
 			_rb.rotation = boneRotation;
 		}
 
-		private void Update()
+		public override void PostLateUpdate()
 		{
-			_lastHighVelocity = (transform.position - _lastPosition) / Time.deltaTime;
-			_lastPosition = transform.position;
+			if (!_updateCalled)
+			{
+				_updateCalled = true;
 
+				_lastHighVelocity = (transform.position - _lastPosition) / Time.deltaTime;
+				_lastPosition = transform.position;
+			}
 			if (ScaleToAvatar)
 				transform.localScale = _originalScale * _scaleMultiplier;
 		}

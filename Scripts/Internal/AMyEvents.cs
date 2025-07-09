@@ -14,7 +14,10 @@ namespace myro.utils
 		Trigger_LocalPlayerOnly,
 		Interact,
 		PlayerJoined,
-		PlayerJoined_LocalPlayerOnly
+		PlayerJoined_LocalPlayerOnly,
+		PlayerRespawn,
+		PlayerRespawn_LocalPlayerOnly,
+
 	}
 
 	public enum EEventName
@@ -23,6 +26,7 @@ namespace myro.utils
 		OnPlayerTriggerEnter,
 		OnPlayerTriggerExit,
 		OnPlayerJoined,
+		OnPlayerRespawn,
 		Start
 	}
 
@@ -63,10 +67,20 @@ namespace myro.utils
 
 		public override void OnPlayerJoined(VRCPlayerApi player)
 		{
+			if (player.isLocal)
+				OnInitLate();
+
 			if (EventType == EEventType.PlayerJoined || (player.isLocal && EventType == EEventType.PlayerJoined_LocalPlayerOnly))
 				Execute(EEventName.OnPlayerJoined);
 		}
 
+		public override void OnPlayerRespawn(VRCPlayerApi player)
+		{
+			if (EventType == EEventType.PlayerRespawn || (player.isLocal && EventType == EEventType.PlayerRespawn_LocalPlayerOnly))
+				Execute(EEventName.OnPlayerRespawn);
+		}
+
+		protected virtual void OnInitLate() { }
 		protected abstract void OnInit();
 		protected abstract void Execute(EEventName eventName);
 	}
