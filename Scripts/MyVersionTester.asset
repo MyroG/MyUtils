@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyVersionTester
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 89e8aedeb3deb0649848111aff8d5676,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: f0f6185f3d8713c49a0beabed451b815,
     type: 2}
   udonAssembly: 
   assemblyError: 
@@ -21,7 +21,7 @@ MonoBehaviour:
   compiledVersion: 2
   behaviourSyncMode: 0
   hasInteractEvent: 0
-  scriptID: 1966486030952398007
+  scriptID: 1298902141321109512
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 

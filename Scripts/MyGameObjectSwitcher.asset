@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyGameObjectSwitcher
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: c5a2d431a5e25664e84dd9454d7f6b05,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: f4050efedc79e204ba6c0bf798aa0650,
     type: 2}
   udonAssembly: 
   assemblyError: 

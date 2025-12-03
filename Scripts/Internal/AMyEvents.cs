@@ -17,8 +17,7 @@ namespace myro.utils
 		PlayerJoined_LocalPlayerOnly,
 		AvatarChanged,
 		AvatarChanged_LocalPlayerOnly,
-		OnEnable
-		PlayerJoined_LocalPlayerOnly,
+		OnEnable,
 		PlayerRespawn,
 		PlayerRespawn_LocalPlayerOnly,
 
@@ -99,8 +98,6 @@ namespace myro.utils
 		}
 
 		protected virtual void OnInitLate() { }
-		protected abstract void OnInit();
-		protected abstract void Execute(EEventName eventName);
 		public override void OnAvatarChanged(VRCPlayerApi player)
 	{
 			if (EventType == EEventType.AvatarChanged || (player.isLocal && EventType == EEventType.AvatarChanged_LocalPlayerOnly))

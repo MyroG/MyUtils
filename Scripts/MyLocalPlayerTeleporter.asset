@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyLocalPlayerTeleporter
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 853e5815d8b04b746985353e8e0759fc,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 184a28fb4e76857468deec61b83625f5,
     type: 2}
   udonAssembly: 
   assemblyError: 

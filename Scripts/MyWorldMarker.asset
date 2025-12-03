@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyWorldMarker
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: f35ec57424f12e547a06c6e9f0e6f53d,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 278d2768091e8ea40befe0c1110142c6,
     type: 2}
   udonAssembly: 
   assemblyError: 

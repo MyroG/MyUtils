@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyLTCGIToggle
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 6db1b2167cb503e4597266737cf5a094,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 71ac030730077cf49b3feab061208f22,
     type: 2}
   udonAssembly: 
   assemblyError: 
