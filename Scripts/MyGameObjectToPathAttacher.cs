@@ -1,6 +1,7 @@
 ﻿
 using UdonSharp;
 using UnityEngine;
+using UnityShaderParser.HLSL;
 using VRC.SDK3.Data;
 using VRC.SDKBase;
 using VRC.Udon;
@@ -13,7 +14,7 @@ namespace myro.utils
 		private DataDictionary _sortedDistances;
 		public GameObject[] GameObjects;
 		public Transform[] TransformList;
-
+		public float Speed = -1;
 		void Start()
 		{
 			_sortedDistances = new DataDictionary();
@@ -46,9 +47,22 @@ namespace myro.utils
 				if (index < sortedDistances.Count)
 				{
 					Vector3 position = (Vector3)_sortedDistances[sortedDistances[index]].Reference;
-					GameObjects[index].gameObject.transform.position = position;
+					SetPosition(GameObjects[index].gameObject, position);
 				}
 			}
+		}
+
+		private void SetPosition(GameObject go, Vector3 position)
+		{
+			if (Speed <= 0)
+			{
+				go.transform.position = position;
+			}
+            else
+            {
+				Vector3 currentPosition = go.transform.position;
+				go.transform.position = Vector3.MoveTowards(currentPosition, position, Speed * Time.deltaTime);
+            }
 		}
 	}
 }

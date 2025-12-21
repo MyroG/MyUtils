@@ -8,15 +8,13 @@ using VRC.Udon;
 public class MyAudioSourcePlayer : AMyEvents
 {
 	public AudioSource AudioSourceInstance;
-
+	public bool RestartAudioSourceWhenRetriggered = true;
 	protected override void Execute(EEventName eventName)
 	{
 		if (eventName != EEventName.OnPlayerTriggerExit)
 		{
-			Debug.Log("Hey2");
-			if (AudioSourceInstance.isPlaying)
-				AudioSourceInstance.Stop();
-			AudioSourceInstance.Play();
+			if (!AudioSourceInstance.isPlaying || RestartAudioSourceWhenRetriggered)
+				AudioSourceInstance.Play();
 		}
 	}
 
