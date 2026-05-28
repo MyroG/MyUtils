@@ -6,16 +6,15 @@ using VRC.Udon;
 
 namespace myro.utils
 {
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyGameObjectSwitcher : AMyEvents
 	{
 		public bool GameObject1OnByDefault;
 		public GameObject GameObject1;
 		public GameObject GameObject2;
 
-		protected override void Execute(EEventName eventName)
+		protected override void Execute(bool state)
 		{
-			SetState(!GameObject1.activeSelf);
+			SetState(GameObject1OnByDefault ? !state : state);
 		}
 
 		protected override void OnInit()

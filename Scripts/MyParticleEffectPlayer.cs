@@ -6,7 +6,6 @@ using VRC.Udon;
 
 namespace myro.utils
 {
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyParticleEffectPlayer : AMyEvents
 	{
 		public ParticleSystem ParticleSystem;

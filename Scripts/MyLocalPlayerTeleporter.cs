@@ -13,7 +13,7 @@ namespace myro.utils
 		public UdonSharpBehaviour Behaviour;
 		public string EventString;
 
-		protected override void Execute(EEventName eventName)
+		protected override void Execute(bool state)
 		{
 			Networking.LocalPlayer.TeleportTo(TeleportLocation.position, TeleportLocation.rotation);
 			if (!KeepMomentum)

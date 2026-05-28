@@ -8,7 +8,6 @@ using VRC.Udon;
 namespace myro.utils
 {
 
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyLTCGIToggle : AMyEvents
 	{
 		public EDefaultState DefaultState;

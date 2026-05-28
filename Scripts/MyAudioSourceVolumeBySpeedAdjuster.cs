@@ -54,7 +54,7 @@ namespace myro.utils
 
 		void Update()
 		{
-			if (!AudioSourceReference) return;
+			if (!AudioSourceReference || !Utilities.IsValid(Networking.LocalPlayer)) return;
 
 			Vector3 pos = GetPosition();
 			float lerp = Mathf.InverseLerp(

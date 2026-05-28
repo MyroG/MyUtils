@@ -18,24 +18,9 @@ namespace myro.utils
 		public bool DelayInitialisation;
 		public GameObject[] GameObjects;
 
-		protected override void Execute(EEventName eventName)
+		protected override void Execute(bool state)
 		{
-			if (eventName == EEventName.OnPlayerTriggerEnter)
-			{
-				SetState(true);
-			}
-			else if (eventName == EEventName.OnPlayerTriggerExit)
-			{
-				SetState(false);
-			}
-			else
-			{
-				foreach (var gameObject in GameObjects)
-				{
-					if (Utilities.IsValid(gameObject))
-						gameObject.SetActive(!gameObject.activeSelf);
-				}
-			}
+			SetState(DefaultState == EDefaultState.OnByDefault ? state : !state);
 		}
 
 		protected override void OnInit()

@@ -8,7 +8,6 @@ using VRC.Udon.Common;
 
 namespace myro.utils
 {
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyObjectRespawner : AMyEvents
 	{
 		[SerializeField]

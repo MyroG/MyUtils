@@ -8,12 +8,11 @@ using VRC.Udon;
 namespace myro.utils
 {
 
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyPlayerLauncher : AMyEvents
 	{
 		public Vector3 Velocity;
 		public bool ReplaceVelocity;
-		protected override void Execute(EEventName eventName)
+		protected override void Execute(bool state)
 		{
 			if (Networking.LocalPlayer.IsPlayerGrounded())
 			{

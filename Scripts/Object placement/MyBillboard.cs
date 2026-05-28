@@ -6,7 +6,8 @@ using VRC.Udon;
 
 namespace myro.utils
 {
-	public class MyWorldMarker : UdonSharpBehaviour
+	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	public class MyBillboard : UdonSharpBehaviour
 	{
 		public float ScaleOrigin;
 		public float MinScale;

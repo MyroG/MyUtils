@@ -9,13 +9,10 @@ public class MyAudioSourcePlayer : AMyEvents
 {
 	public AudioSource AudioSourceInstance;
 	public bool RestartAudioSourceWhenRetriggered = true;
-	protected override void Execute(EEventName eventName)
+	protected override void Execute(bool state)
 	{
-		if (eventName != EEventName.OnPlayerTriggerExit)
-		{
-			if (!AudioSourceInstance.isPlaying || RestartAudioSourceWhenRetriggered)
-				AudioSourceInstance.Play();
-		}
+		if (!AudioSourceInstance.isPlaying || RestartAudioSourceWhenRetriggered)
+			AudioSourceInstance.Play();
 	}
 
 	protected override void OnInit()

@@ -14,7 +14,6 @@ namespace myro.utils
 		Trigger
 	}
 
-	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 	public class MyAnimatorTrigger : AMyEvents
 	{
 		public Animator AnimatorReference;
@@ -22,7 +21,7 @@ namespace myro.utils
 		public float ParameterValue;
 		public EAnimatorVariableType ParameterType;
 
-		protected override void Execute(EEventName eventName)
+		protected override void Execute(bool state)
 		{
 			if (ParameterType == EAnimatorVariableType.Integer)
 			{
