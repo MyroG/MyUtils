@@ -20,7 +20,7 @@ namespace myro.utils
 
 		protected override void Execute(bool state)
 		{
-			SetState(DefaultState == EDefaultState.OnByDefault ? state : !state);
+			SetState(state);
 		}
 
 		protected override void OnInit()
@@ -28,11 +28,11 @@ namespace myro.utils
 			if (DelayInitialisation) return;
 			if (DefaultState == EDefaultState.OnByDefault)
 			{
-				SetState(true);
+				SetBoolState(true);
 			}
 			else if(DefaultState == EDefaultState.OffByDefault)
 			{
-				SetState(false);
+				SetBoolState(false);
 			}
 		}
 
@@ -42,11 +42,11 @@ namespace myro.utils
 
 			if (DefaultState == EDefaultState.OnByDefault)
 			{
-				SetState(true);
+				SetBoolState(true);
 			}
 			else if (DefaultState == EDefaultState.OffByDefault)
 			{
-				SetState(false);
+				SetBoolState(false);
 			}
 		}
 

@@ -8,24 +8,24 @@ namespace myro.utils
 {
 	public class MyGameObjectSwitcher : AMyEvents
 	{
-		public bool GameObject1OnByDefault;
+		public bool State1ByDefault;
 		public GameObject GameObject1;
 		public GameObject GameObject2;
 
 		protected override void Execute(bool state)
 		{
-			SetState(GameObject1OnByDefault ? !state : state);
+			SetState(state);
 		}
 
 		protected override void OnInit()
 		{
-			SetState(GameObject1OnByDefault);
+			SetBoolState(!State1ByDefault);
 		}
 
 		private void SetState(bool state)
 		{
-			GameObject1.SetActive(state);
-			GameObject2.SetActive(!state);
+			GameObject1.SetActive(!state);
+			GameObject2.SetActive(state);
 		}
 	}
 }

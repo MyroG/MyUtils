@@ -31,6 +31,11 @@ namespace myro.utils
 
 		private Vector3 _previousPosition;
 
+		private void OnEnable()
+		{
+			AudioSourceReference.volume = 0;
+		}
+
 		private float SmoothFloat(float destination, float currentValue)
 		{
 			return Mathf.MoveTowards(currentValue, destination, Time.deltaTime * AudioSmootheningSpeed);

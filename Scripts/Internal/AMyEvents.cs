@@ -209,7 +209,7 @@ namespace myro.utils
 
 		protected virtual void ExecuteOnPlayer(EEventName eventName, VRCPlayerApi player){}
 
-		private void SetBoolState(bool newState)
+		protected void SetBoolState(bool newState)
 		{
 			if (SyncMode == ESyncMode.Synced)
 			{
