@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Linq;
 using UdonSharp;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
@@ -149,7 +150,6 @@ namespace myro.utils
 					SetBoolState(IsToggle ? true : true);
 				}
 			}
-			//Execute(EEventName.OnPlayerTriggerEnter);
 		}
 
 		public void _onBecameInvisible()
@@ -192,6 +192,11 @@ namespace myro.utils
 		{
 			if (EventType == EEventType.AvatarChanged && player.isLocal)
 				SetBoolState(IsToggle ? !_state : true);
+		}
+
+		public void Trigger()
+		{
+			SetBoolState(IsToggle ? !_state : true);
 		}
 
 		protected virtual void OnInitLate() { }
@@ -252,7 +257,7 @@ namespace myro.utils
 
 			foreach (var info in infos)
 			{
-				if (info.Key == PersistenceKey)
+				if (info.Key == PersistenceKey && info.State != PlayerData.State.Unchanged)
 				{
 					_state = PlayerData.GetBool(Networking.LocalPlayer, PersistenceKey);
 					Execute(_state);

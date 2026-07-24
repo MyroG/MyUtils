@@ -1,6 +1,7 @@
 ﻿
 using UdonSharp;
 using UnityEngine;
+using VRC.SDK3.Rendering;
 using VRC.SDKBase;
 using VRC.Udon;
 
@@ -19,8 +20,8 @@ public class MyHUD : UdonSharpBehaviour
 	{
 		
 
-		Quaternion headRot = _localPlayer.GetTrackingData(VRCPlayerApi.TrackingDataType.Head).rotation;
-		Vector3 headPos = _localPlayer.GetTrackingData(VRCPlayerApi.TrackingDataType.Head).position;
+		Quaternion headRot = VRCCameraSettings.ScreenCamera.Rotation;
+		Vector3 headPos = VRCCameraSettings.ScreenCamera.Position;
 
 		gameObject.transform.position = (headPos + headRot * Vector3.forward * Distance);
 		gameObject.transform.LookAt(headPos);

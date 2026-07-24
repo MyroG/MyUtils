@@ -14,15 +14,18 @@ public class MyAudioSourcePlayer : AMyEvents
 	private bool _hasPlayed = false;
 	protected override void Execute(bool state)
 	{
-		if (_hasPlayed)
+		if (_hasPlayed && PlayOnlyOnce)
 			return;
 
-		if (!AudioSourceInstance.isPlaying || RestartAudioSourceWhenRetriggered)
+		_hasPlayed = true;
+
+		if (RestartAudioSourceWhenRetriggered)
 		{
-			if (PlayOnlyOnce)
-			{
-				_hasPlayed = true;
-			}
+			AudioSourceInstance.Stop();
+			AudioSourceInstance.Play();
+		}
+		else if (!AudioSourceInstance.isPlaying)
+		{
 			AudioSourceInstance.Play();
 		}
 			
