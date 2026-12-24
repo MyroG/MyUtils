@@ -1,18 +1,20 @@
-﻿
-using myro.utils;
 using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
-using VRC.Udon;
 
-public class MyGameObjectTeleporter : AMyEvents
+namespace myro.utils
 {
-	public Transform TeleportLocation;
-	public GameObject GameObjectToTeleport;
+    [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
+    public class MyGameObjectTeleporter : AMyAction
+    {
+        public Transform TeleportLocation;
+        public GameObject GameObjectToTeleport;
 
-	protected override void Execute(bool state)
-	{
-		GameObjectToTeleport.transform.position = TeleportLocation.position;
-		GameObjectToTeleport.transform.rotation = TeleportLocation.rotation;
-	}
+        protected override void Execute()
+        {
+            if (!Utilities.IsValid(TeleportLocation) || !Utilities.IsValid(GameObjectToTeleport)) return;
+            GameObjectToTeleport.transform.position = TeleportLocation.position;
+            GameObjectToTeleport.transform.rotation = TeleportLocation.rotation;
+        }
+    }
 }

@@ -6,17 +6,17 @@ using VRC.Udon;
 
 namespace myro.utils
 {
-	public class MyParticleEffectPlayer : AMyEvents
+	public class MyParticleEffectPlayer : AMyAction
 	{
 		public ParticleSystem ParticleSystem;
 
 		public bool PlaceParticleSystemOnPlayer = false;
 		public Transform PositionOverride;
-		protected override void ExecuteOnPlayer(EEventName eventName, VRCPlayerApi player)
+		protected override void Execute()
 		{
 			if (PlaceParticleSystemOnPlayer)
 			{
-				ParticleSystem.transform.position = player.GetPosition();
+				ParticleSystem.transform.position = Networking.LocalPlayer.GetPosition();
 			}
 			else if (PositionOverride != null)
 			{

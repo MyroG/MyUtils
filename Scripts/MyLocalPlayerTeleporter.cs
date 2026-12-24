@@ -4,7 +4,7 @@ using VRC.SDKBase;
 
 namespace myro.utils
 {
-	public class MyLocalPlayerTeleporter : AMyEvents
+	public class MyLocalPlayerTeleporter : AMyStatefulAction
 	{
 		public Transform TeleportLocation;
 		public bool KeepMomentum = true;
@@ -24,10 +24,6 @@ namespace myro.utils
 			{
 				Behaviour.SendCustomEvent(EventString);
 			}
-		}
-
-		protected override void OnInit()
-		{
 		}
 	}
 }

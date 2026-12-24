@@ -1,278 +1,184 @@
-﻿
-using System;
-using System.Linq;
 using UdonSharp;
 using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
 using VRC.SDK3.Persistence;
 using VRC.SDKBase;
-using VRC.Udon;
 
 namespace myro.utils
 {
-	public enum EEventType
-	{
-		None,
-		Start,
-		Trigger,
-		TriggerEnter,
-		TriggerExit,
-		Interact,
-		PlayerJoined,
-		AvatarChanged,
-		OnEnable,
-		OnDisable,
-		OnEnableDisable,
-		PlayerRespawn,
-		OnBecameVisible,
-		OnBecameInvisible,
-		OnBecameVisibleInvisible
-	}
+    public abstract class AMyEvents : UdonSharpBehaviour
+    {
+        [Tooltip("Manual can be triggered from other Udon behaviours or a UI button.")]
+        public EEventType EventType = EEventType.None;
+        public ESyncMode SyncMode = ESyncMode.Local;
 
-	public enum EEventName
-	{
-		Interact,
-		OnPlayerTriggerEnter,
-		OnPlayerTriggerExit,
-		OnPlayerJoined,
-		OnAvatarChanged,
-		OnPlayerRespawn,
-		Start
-	}
+        [Tooltip("Components using the same boolean key publish and subscribe to the local player's data.")]
+        public string PersistenceKey;
+		private bool _isPersistenceReady;
+		private bool _isInitialized;
 
-	public enum ESyncMode
-	{
-		None,
-		Synced,
-		Persistence
-	}
+        protected void _Initialize()
+        {
+			if (_isInitialized) return;
+			_isInitialized = true;
 
-	public abstract class AMyEvents : UdonSharpBehaviour
-	{
-		[Tooltip("Select below when the behaviour should be executed")]
-		public EEventType EventType;
+			OnInit();
+			// It should not be possible to interact with objects if the event type isn't set to "Interact"
+			DisableInteractive = EventType != EEventType.Interact;
 
-		public bool IsToggle;
-		public ESyncMode SyncMode;
-		public string PersistenceKey;
-
-		[UdonSynced]
-		protected bool _state;
-
-		void Start()
-		{
-			if (EventType != EEventType.OnEnableDisable)
-				OnInit(); //todo find a better solution
-
-			if (EventType == EEventType.Start)
+            if (SyncMode == ESyncMode.PlayerPersistence && !HasPersistenceKey())
 			{
-				//Execute(EEventName.Start);
-				SetBoolState(IsToggle ? !_state : true);
+				Debug.LogError("[MyroUtils] Persistent mode requires a non-empty key.", this);
 			}
-
-			if (EventType != EEventType.Interact)
-				DisableInteractive = true;
+			OnInitializeEarly();
 		}
 
-		private void OnEnable()
-		{
+        public void Start()
+        {
+            if (EventType == EEventType.Start)
+				Emit(true);
+		}
+
+        public void OnEnable()
+        {
+			_Initialize();
+
 			if (EventType == EEventType.OnEnable || EventType == EEventType.OnEnableDisable)
-			{
-				if (EventType == EEventType.OnEnableDisable)
-				{
-					SetBoolState(true);
-				}
-				else
-				{
-					//Execute(EEventName.OnPlayerTriggerEnter);
-					SetBoolState(IsToggle ? true : true);
-				}
-			}
-		}
+            {
+                Emit(true);
+            }
+        }
 
-		private void OnDisable()
-		{
-			if (EventType == EEventType.OnDisable || EventType == EEventType.OnEnableDisable)
-			{
-				//Execute(EEventName.OnPlayerTriggerExit);
-				if (EventType == EEventType.OnEnableDisable)
-				{
-					SetBoolState(false);
-				}
-				else
-				{
-					SetBoolState(IsToggle ? false : true);
-				}
-			}
-		}
+        public void OnDisable()
+        {
+            if (EventType == EEventType.OnDisable || EventType == EEventType.OnEnableDisable)
+            {
+                Emit(false);
+            }
+        }
 
-		public override void OnPlayerTriggerEnter(VRCPlayerApi player)
-		{
-			if ((EventType == EEventType.Trigger || EventType == EEventType.TriggerEnter) && player.isLocal)
-			{
-				if (EventType == EEventType.Trigger)
-				{
-					SetBoolState(true);
-				}
-				else
-				{
-					SetBoolState(IsToggle ? true : true);
-				}
-			}
-			//Execute(EEventName.OnPlayerTriggerEnter);
-		}
+        public override void Interact()
+        {
+            if (EventType == EEventType.Interact)
+				Emit(true);
+        }
 
-		public override void OnPlayerTriggerExit(VRCPlayerApi player)
-		{
-			if ((EventType == EEventType.Trigger || EventType == EEventType.TriggerExit) && player.isLocal)
-			{
-				if (EventType == EEventType.Trigger)
-				{
-					SetBoolState(false);
-				}
-				else
-				{
-					SetBoolState(IsToggle ? false : true);
-				}
-			}
-		}
+        public override void OnPlayerTriggerEnter(VRCPlayerApi player)
+        {
+            if (player.isLocal && (EventType == EEventType.TriggerEnter || EventType == EEventType.TriggerEnterExit))
+                Emit(true);
+        }
 
-		public void _onBecameVisible()
-		{
-			if (EventType == EEventType.OnBecameVisibleInvisible || EventType == EEventType.OnBecameVisible)
-			{
-				if (EventType == EEventType.Trigger)
-				{
-					SetBoolState(true);
-				}
-				else
-				{
-					SetBoolState(IsToggle ? true : true);
-				}
-			}
-		}
+        public override void OnPlayerTriggerExit(VRCPlayerApi player)
+        {
+            if (player.isLocal && (EventType == EEventType.TriggerExit || EventType == EEventType.TriggerEnterExit))
+                Emit(false);
+        }
 
-		public void _onBecameInvisible()
-		{
-			if (EventType == EEventType.OnBecameVisibleInvisible || EventType == EEventType.OnBecameInvisible)
-			{
-				if (EventType == EEventType.Trigger)
-				{
-					SetBoolState(false);
-				}
-				else
-				{
-					SetBoolState(IsToggle ? false : true);
-				}
-			}
-		}
-
-		public override void Interact()
-		{
-			if (EventType == EEventType.Interact)
-				SetBoolState(IsToggle ? !_state : true);
-		}
-
-		public override void OnPlayerJoined(VRCPlayerApi player)
-		{
-			if (player.isLocal)
-				OnInitLate();
+        public override void OnPlayerJoined(VRCPlayerApi player)
+        {
+			_Initialize();
 
 			if (EventType == EEventType.PlayerJoined)
-				SetBoolState(IsToggle ? !_state : true);
-		}
+                Emit(true);
+        }
 
-		public override void OnPlayerRespawn(VRCPlayerApi player)
-		{
-			if (EventType == EEventType.PlayerRespawn && player.isLocal)
-				SetBoolState(IsToggle ? !_state : true);
-		}
+        public override void OnPlayerRespawn(VRCPlayerApi player)
+        {
+            if (player.isLocal && EventType == EEventType.PlayerRespawn)
+				Emit(true);
+        }
 
-		public override void OnAvatarChanged(VRCPlayerApi player)
-		{
-			if (EventType == EEventType.AvatarChanged && player.isLocal)
-				SetBoolState(IsToggle ? !_state : true);
-		}
+        public override void OnAvatarChanged(VRCPlayerApi player)
+        {
+            if (player.isLocal && EventType == EEventType.AvatarChanged)
+				Emit(true);
+        }
 
-		public void Trigger()
-		{
-			SetBoolState(IsToggle ? !_state : true);
-		}
+        // Preserve the original visibility event entry points.
+        public void OnBecameVisible()
+        {
+            if (EventType == EEventType.OnBecameVisible || EventType == EEventType.OnBecameVisibleInvisible)
+                Emit(true);
+        }
 
-		protected virtual void OnInitLate() { }
-		
+        public void OnBecameInvisible()
+        {
+            if (EventType == EEventType.OnBecameInvisible || EventType == EEventType.OnBecameVisibleInvisible)
+                Emit(false);
+        }
 
-		protected virtual void OnInit()
-		{
+        public void Trigger()
+        {
+            Emit(true);
+        }
 
-		}
+        private void Emit(bool eventState)
+        {
+            HandleEvent(eventState);
+        }
 
-		[Obsolete("Obsolete, use Execute(bool state) instead")]
-		protected virtual void Execute(EEventName eventName){}
+        protected virtual void OnInitializeEarly() { }
+		protected virtual void HandleEvent(bool eventState) { }
 
-		protected virtual void Execute(bool state){}
+		protected virtual void SetComponentState(bool state) { }
 
-		protected virtual void ExecuteOnPlayer(EEventName eventName, VRCPlayerApi player){}
 
-		protected void SetBoolState(bool newState)
-		{
-			if (SyncMode == ESyncMode.Synced)
-			{
-				if (!Networking.IsOwner(gameObject))
-					Networking.SetOwner(Networking.LocalPlayer, gameObject);
+		protected bool HasPersistenceKey()
+        {
+            return !string.IsNullOrEmpty(PersistenceKey);
+        }
 
-				_state = newState;
+        protected bool IsPersistenceReady()
+        {
+            return _isPersistenceReady;
+        }
 
-				RequestSerialization();
-				OnDeserialization();
-			}
-			else if (SyncMode == ESyncMode.Persistence)
-			{
-				if (PersistenceKey != "")
-				{
-					_state = newState;
-					PlayerData.SetBool(PersistenceKey, _state);
-				}
-			}
-			else
-			{
-				_state = newState;
+        protected bool GetPersistentValue()
+        {
+            if (!_isPersistenceReady || !HasPersistenceKey())
+				return false;
 
-				Execute(_state);
-			}
-		}
+			if (PlayerData.TryGetBool(Networking.LocalPlayer, PersistenceKey, out bool value))
+				return value;
+			return false;
+        }
 
-		public override void OnDeserialization()
-		{
-			if (SyncMode != ESyncMode.Synced)
+        protected void SetPersistentValue(bool value)
+        {
+			if (!_isPersistenceReady || !HasPersistenceKey())
 				return;
 
-			Execute(_state);
-		}
+			PlayerData.SetBool(PersistenceKey, value);
+        }
 
-		public override void OnPlayerDataUpdated(VRCPlayerApi player, PlayerData.Info[] infos)
-		{
-			if (PersistenceKey == "" || !player.isLocal)
-				return;
+        public override void OnPlayerRestored(VRCPlayerApi player)
+        {
+            if (!player.isLocal || SyncMode != ESyncMode.PlayerPersistence || !HasPersistenceKey())
+                return;
 
-			foreach (var info in infos)
+			_isPersistenceReady = true;
+
+			if (PlayerData.TryGetBool(player, PersistenceKey, out bool value))
 			{
-				if (info.Key == PersistenceKey && info.State != PlayerData.State.Unchanged)
-				{
-					_state = PlayerData.GetBool(Networking.LocalPlayer, PersistenceKey);
-					Execute(_state);
-				}
+				SetComponentState(value);
 			}
+        }
+
+        public override void OnPlayerDataUpdated(VRCPlayerApi player, PlayerData.Info[] infos)
+        {
+            if (!player.isLocal || SyncMode != ESyncMode.PlayerPersistence || !HasPersistenceKey())
+                return;
+
+			_isPersistenceReady = true;
+
+            if (PlayerData.TryGetBool(player, PersistenceKey, out bool value))
+			{
+				SetComponentState(value);
+			}		
 		}
 
-
-		public override void OnPlayerRestored(VRCPlayerApi player)
-		{
-			if (PersistenceKey == "" || !player.isLocal)
-				return;
-
-			_state = PlayerData.GetBool(Networking.LocalPlayer, PersistenceKey);
-			Execute(_state);
-		}
+        protected virtual void RestorePersistentState(bool hasValue, bool value) { }
+        protected virtual void ReceivePersistentState(bool value) { }
+		protected virtual void OnInit() { }
 	}
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyGameObjectAttacher
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: e54b52c992281c144af5a8522c755e21,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 02e349b59d6e74041ba47c46d4b84f7f,
     type: 2}
   udonAssembly: 
   assemblyError: 

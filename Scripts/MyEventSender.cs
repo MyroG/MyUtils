@@ -1,24 +1,20 @@
-﻿
 using UdonSharp;
-using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
 namespace myro.utils
 {
-	public class MyEventSender : AMyEvents
-	{
-		public GameObject BehaviourObject;
-		public string EventName;
+    [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
+    public class MyEventSender : AMyAction
+    {
+        public UdonBehaviour[] Targets;
+        public string EventName = "Trigger";
 
-		protected override void Execute(bool state)
-		{
-			UdonBehaviour[] behaviours = BehaviourObject.GetComponents<UdonBehaviour>();
-
-			foreach(UdonBehaviour behaviour in behaviours)
-			{
-				behaviour.SendCustomEvent(EventName);
-			}
-		}
-	}
+        protected override void Execute()
+        {
+            if (Targets == null || string.IsNullOrEmpty(EventName)) return;
+            foreach (UdonBehaviour target in Targets)
+                if (Utilities.IsValid(target)) target.SendCustomEvent(EventName);
+        }
+    }
 }

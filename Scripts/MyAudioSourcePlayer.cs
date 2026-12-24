@@ -5,7 +5,7 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
-public class MyAudioSourcePlayer : AMyEvents
+public class MyAudioSourcePlayer : AMyStatefulAction
 {
 	public AudioSource AudioSourceInstance;
 	public bool RestartAudioSourceWhenRetriggered = true;
@@ -19,19 +19,26 @@ public class MyAudioSourcePlayer : AMyEvents
 
 		_hasPlayed = true;
 
-		if (RestartAudioSourceWhenRetriggered)
+		if (state)
+		{
+			if (RestartAudioSourceWhenRetriggered)
+			{
+				AudioSourceInstance.Stop();
+				AudioSourceInstance.Play();
+			}
+			else if (!AudioSourceInstance.isPlaying)
+			{
+				AudioSourceInstance.Play();
+			}
+		}
+		else
 		{
 			AudioSourceInstance.Stop();
-			AudioSourceInstance.Play();
 		}
-		else if (!AudioSourceInstance.isPlaying)
-		{
-			AudioSourceInstance.Play();
-		}
-			
 	}
 
-	protected override void OnInit()
+	public void ResetState()
 	{
+		_hasPlayed = false;
 	}
 }

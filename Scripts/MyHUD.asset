@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: MyHUD
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: c53147f4f832c5e4f9edf82b002b481b,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 9f5f69a9403b42142b5008c05b945e40,
     type: 2}
   udonAssembly: 
   assemblyError: 

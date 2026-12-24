@@ -10,6 +10,7 @@ namespace myro.utils
 
 	public class MyLTCGIToggle : AMyEvents
 	{
+		#if LTCGI
 		public EDefaultState DefaultState;
 		public LTCGI_UdonAdapter LTCGI_ControllerInstance;
 
@@ -54,6 +55,7 @@ namespace myro.utils
 			if (LTCGI_ControllerInstance)
 				LTCGI_ControllerInstance._SetGlobalState(enabled);
 		}
+#endif
 	}
 }
 

@@ -1,31 +1,19 @@
-﻿
 using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
-using VRC.Udon;
 
 namespace myro.utils
 {
-	public class MyGameObjectSwitcher : AMyEvents
-	{
-		public bool State1ByDefault;
-		public GameObject GameObject1;
-		public GameObject GameObject2;
+    [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+    public class MyGameObjectSwitcher : AMyStatefulAction
+    {
+        [Tooltip("Active when state is off.")] public GameObject GameObject1;
+        [Tooltip("Active when state is on.")] public GameObject GameObject2;
 
-		protected override void Execute(bool state)
-		{
-			SetState(state);
-		}
-
-		protected override void OnInit()
-		{
-			SetBoolState(!State1ByDefault);
-		}
-
-		private void SetState(bool state)
-		{
-			GameObject1.SetActive(!state);
-			GameObject2.SetActive(state);
-		}
-	}
+        protected override void Execute(bool state)
+        {
+            if (Utilities.IsValid(GameObject1)) GameObject1.SetActive(!state);
+            if (Utilities.IsValid(GameObject2)) GameObject2.SetActive(state);
+        }
+    }
 }
