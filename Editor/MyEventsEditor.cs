@@ -16,6 +16,8 @@ namespace myro.utils
 			"PersistenceKey",
 			"Operation",
 			"DefaultState",
+			"Delay",
+			"DelayAmount",
 			"_networkState",
 			"_isPersistenceReady",
 			"_isInitialized",
@@ -32,6 +34,8 @@ namespace myro.utils
 			DrawEventSettings();
 			DrawStateSettings();
 			DrawWarnings();
+			if (target is MyEventSender)
+				DrawDelay();
 			DrawTargets();
 			ValidateTargets();
 
@@ -153,10 +157,37 @@ namespace myro.utils
 			}
 		}
 
+		private void DrawDelay()
+		{
+			var delay = serializedObject.FindProperty("Delay");
+			EditorGUILayout.PropertyField(delay);
+			var mode = (EEventDelay)delay.intValue;
+			if (mode == EEventDelay.NoDelay) return;
+
+			var amount = serializedObject.FindProperty("DelayAmount");
+			EditorGUILayout.PropertyField(amount, new GUIContent(mode.ToString()));
+			if (amount.floatValue <= 0f)
+				EditorGUILayout.HelpBox("Zero sends immediately.", MessageType.Info);
+			else if (mode == EEventDelay.Frames && amount.floatValue % 1f != 0f)
+				EditorGUILayout.HelpBox("Fractional frames round up.", MessageType.Info);
+		}
+
 		private void DrawTargets()
 		{
 			EditorGUILayout.Space();
 			EditorGUILayout.LabelField("Targets", EditorStyles.boldLabel);
+
+			if (target is MyLogicGate)
+			{
+				var gate = serializedObject.FindProperty("Gate");
+				EditorGUILayout.PropertyField(gate);
+				var mode = (ELogicGate)gate.intValue;
+				if (mode == ELogicGate.Exactly || mode == ELogicGate.AtLeast || mode == ELogicGate.AtMost)
+					EditorGUILayout.PropertyField(serializedObject.FindProperty("Threshold"));
+				EditorGUILayout.PropertyField(serializedObject.FindProperty("Inputs"), true);
+				EditorGUILayout.PropertyField(serializedObject.FindProperty("Outputs"), true);
+				return;
+			}
 
 			var parameterType = serializedObject.FindProperty("ParameterType");
 
@@ -192,6 +223,14 @@ namespace myro.utils
 			CheckArray("GameObjects");
 			CheckArray("AudioSources");
 			CheckArray("Targets");
+			if (target is MyLogicGate)
+			{
+				CheckArray("Inputs");
+				CheckArray("Outputs");
+				if ((ELogicGate)serializedObject.FindProperty("Gate").intValue == ELogicGate.NOT &&
+					serializedObject.FindProperty("Inputs").arraySize != 1)
+					EditorGUILayout.HelpBox("NOT requires exactly one input.", MessageType.Error);
+			}
 
 			CheckString("EventName");
 			CheckString("ParameterName");
@@ -267,7 +306,7 @@ namespace myro.utils
 						MessageType.Warning);
 				}
 
-				if (name == "GameObjects")
+				if (name == "GameObjects" || name == "Outputs")
 					CheckController(obj as GameObject);
 			}
 		}

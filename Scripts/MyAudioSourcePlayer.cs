@@ -37,7 +37,7 @@ public class MyAudioSourcePlayer : AMyStatefulAction
 		}
 	}
 
-	public void ResetState()
+	public override void ResetState()
 	{
 		_hasPlayed = false;
 	}

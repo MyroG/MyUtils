@@ -53,7 +53,7 @@ namespace myro.utils
 
         private void RequestOperation(EStateOperation operation, bool eventState)
         {
-            SetComponentState(ResolveOperation(operation, _state, eventState));
+            SetComponentState(ResolveOperation(operation, GetComponentState(), eventState));
         }
 
         protected override void RestorePersistentState(bool hasValue, bool value)
@@ -100,6 +100,13 @@ namespace myro.utils
 			}
 		}
 
+		protected bool GetComponentState()
+		{
+			return SyncMode == ESyncMode.InstanceWide
+				? _networkState
+				: _state;
+		}
+
 		public override void OnDeserialization(DeserializationResult result)
 		{
 			if (SyncMode != ESyncMode.InstanceWide)
@@ -108,5 +115,20 @@ namespace myro.utils
 		}
 
 		protected virtual void Execute(bool state) { }
-    }
+
+		public void SetOn()
+		{
+			SetComponentState(true);
+		}
+
+		public void SetOff()
+		{
+			SetComponentState(false);
+		}
+
+		public void Toggle()
+		{
+			SetComponentState(!GetComponentState());
+		}
+	}
 }

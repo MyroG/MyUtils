@@ -76,6 +76,9 @@ namespace myro.utils
 
         public override void OnPlayerJoined(VRCPlayerApi player)
         {
+            if (!player.isLocal)
+                return;
+
 			_Initialize();
 
 			if (EventType == EEventType.PlayerJoined)
@@ -121,6 +124,8 @@ namespace myro.utils
 		protected virtual void HandleEvent(bool eventState) { }
 
 		protected virtual void SetComponentState(bool state) { }
+
+		public virtual void ResetState() { }
 
 
 		protected bool HasPersistenceKey()
