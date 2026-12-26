@@ -19,7 +19,7 @@ namespace myro.utils
 		private Quaternion[] _initialRotations;
 		private Quaternion[] _initialRotationsSynced;
 
-		protected override void Execute(bool state)
+		protected override void Execute()
 		{
 			if (_initialPositions == null)
 				return;
