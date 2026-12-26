@@ -6,6 +6,38 @@ A collection of components allowing you to implement basic interactions and func
 
 [Quick start - Build a mirror toggle](https://myrog.github.io/MyUtils/quickstart.html) · [Browse components](https://myrog.github.io/MyUtils/components.html)
 
+## How does it work?
+
+Most MyUtils components follow the same principle. You choose **when** something should happen, **what** should happen and **who** should be affected.
+
+### Events
+
+An event determines when a component executes its action. This could be interacting with a button, entering a trigger zone, joining the world or even enabling another GameObject.
+
+Most components share the same Execute On dropdown, so once you know how to configure one component, you already know how to configure most of the others.
+
+### Actions
+
+The component itself determines what happens when an event is triggered.
+
+There are two types of actions.
+- **Stateful actions** have an on/off state. For example, enabling a mirror, changing a material or muting an Audio Source. These components also expose an **Operation** setting, allowing you to toggle their state, explicitly turn them on or off, or follow the state of an incoming event.
+- **One-shot actions** execute something without keeping an on/off state. For example, teleporting a player, playing a particle effect or sending a custom event.
+
+### Scope
+
+- **Local** — Runs the action on your client only.
+- **Instance Wide** — Shares the state or runs the action for everyone in the instance. Players who join later receive the current state, but they won't replay past one-shot actions.
+- **Player Persistence** — Remembers each player's preference across visits to the world. Only available for stateful actions.
+
+### Combining components
+
+Things get a little more interesting when you start combining components. Enabling or disabling a GameObject can itself trigger another action, so the output of one component can become the input of another.
+
+### Standalone components
+
+Some components work independently of the event system. **MyHUD**, **MyBillboard** and **MyBoneAttacher**, for example, keep updating an object's position or rotation while they're active.
+
 ## The example scene
 
 The ["MyUtils Playground" scene](https://github.com/MyroG/MyUtils/blob/master/Example%20Scene/MyUtils%20Playground.unity) is a scene created to test most components.
