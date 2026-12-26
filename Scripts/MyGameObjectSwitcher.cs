@@ -3,6 +3,7 @@ using VRC.SDKBase;
 
 namespace myro.utils
 {
+    [AddComponentMenu("MyUtils/Objects and Materials/MyGameObjectSwitcher")]
     public class MyGameObjectSwitcher : AMyStatefulAction
     {
         [Tooltip("Active when state is off.")] public GameObject GameObject1;

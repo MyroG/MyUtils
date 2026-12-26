@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace myro.utils
 {
+	[AddComponentMenu("MyUtils/Events and Logic/MyEventSender")]
 	public class MyEventSender : AMyEventSender
 	{
 		[Tooltip("Roll once per trigger before scheduling any events.")]

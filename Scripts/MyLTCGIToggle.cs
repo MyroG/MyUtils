@@ -8,6 +8,7 @@ using VRC.Udon;
 namespace myro.utils
 {
 
+	[AddComponentMenu("MyUtils/Objects and Materials/MyLTCGIToggle")]
 	public class MyLTCGIToggle : AMyStatefulAction
 	{
 #if LTCGI

@@ -5,6 +5,7 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
+[AddComponentMenu("MyUtils/Audio/MyAudioSourcePlayer")]
 public class MyAudioSourcePlayer : AMyStatefulAction
 {
 	public AudioSource AudioSourceInstance;

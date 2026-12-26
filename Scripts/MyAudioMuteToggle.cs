@@ -3,6 +3,7 @@ using VRC.SDKBase;
 
 namespace myro.utils
 {
+    [AddComponentMenu("MyUtils/Audio/MyAudioMuteToggle")]
     public class MyAudioMuteToggle : AMyStatefulAction
     {
         [Tooltip("Unmute when on, mute when off. Playback position is preserved.")]

@@ -7,6 +7,7 @@ using VRC.Udon;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Player/MyAvatarScaleEnforcer")]
 	public class MyAvatarScaleEnforcer : UdonSharpBehaviour
 	{
 		public float ScaleInMeters;

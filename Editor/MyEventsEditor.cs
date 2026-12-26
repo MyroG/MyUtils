@@ -91,6 +91,14 @@ namespace myro.utils
 			}
 		}
 
+		private static bool MissingStation(GameObject owner, EEventType type)
+		{
+			return (type == EEventType.OnStationEntered ||
+					type == EEventType.OnStationExited ||
+					type == EEventType.OnStationEnteredExited) &&
+				   owner.GetComponent<VRC.SDK3.Components.VRCStation>() == null;
+		}
+
 		private void DrawEventSettings()
 		{
 			var eventType = serializedObject.FindProperty("EventType");
@@ -114,9 +122,13 @@ namespace myro.utils
 				}
 			}
 
-			var error = GetEventError(((AMyEvents)target).gameObject, (EEventType)eventType.intValue);
+			var owner = ((AMyEvents)target).gameObject;
+			var type = (EEventType)eventType.intValue;
+			var error = GetEventError(owner, type);
 			if (error != null)
 				EditorGUILayout.HelpBox(error, MessageType.Error);
+			if (MissingStation(owner, type))
+				EditorGUILayout.HelpBox("Station events require a VRCStation on this GameObject. Add one or move this behaviour to the station.", MessageType.Warning);
 
 			EditorGUILayout.PropertyField(
 				syncMode, new GUIContent("Scope"));
@@ -400,7 +412,8 @@ namespace myro.utils
 		{
 			return eventType == EEventType.TriggerEnterExit ||
 				   eventType == EEventType.OnEnableDisable ||
-				   eventType == EEventType.OnBecameVisibleInvisible;
+				   eventType == EEventType.OnBecameVisibleInvisible ||
+				   eventType == EEventType.OnStationEnteredExited;
 		}
 	}
 }

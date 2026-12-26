@@ -6,6 +6,7 @@ namespace myro.utils
 {
 	public enum ELogicGate { AND, OR, XOR, NAND, NOR, XNOR, NOT, Exactly, AtLeast, AtMost }
 
+	[AddComponentMenu("MyUtils/Events and Logic/MyLogicGate")]
 	public class MyLogicGate : AMyAction
 	{
 		public ELogicGate Gate;

@@ -8,6 +8,7 @@ using VRC.Udon;
 namespace myro.utils
 {
 
+	[AddComponentMenu("MyUtils/Player/MyPlayerLauncher")]
 	public class MyPlayerLauncher : AMyAction
 	{
 		public Vector3 Velocity;

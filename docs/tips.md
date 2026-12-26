@@ -8,11 +8,13 @@ nav_order: 8
 
 ## Synchronization Method
 
-For components with an on/off state, set **Synchronization Method** to **Manual** for **Instance Wide** or **None** for **Local** and **Player Persistence**. Saved preferences use PlayerData.
+For components with an on/off state, set **Synchronization Method** to :
+- **Manual** if the **Scope** setting is set to **Instance Wide**
+- **None** if the **Scope** setting is set to **Local** or **Player Persistence**. **Player Persistence** use PlayerData.
 
 MyUtils shows a warning when the settings don't match. It disappears when you correct either setting.
 
-## Let prefabs initialize before disabling them
+## Disabling prefabs too early can break them
 
 Some prefabs, particularly certain video players, can break if they start inactive or get disabled during **Start**. Try leaving the prefab active in the scene and adding **MyGameObjectToggle** to a separate, always-active GameObject.
 

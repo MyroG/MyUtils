@@ -6,6 +6,7 @@ using VRC.SDKBase;
 using VRC.Udon;
 
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+[AddComponentMenu("MyUtils/UI and Display/MyHUD")]
 public class MyHUD : UdonSharpBehaviour
 {
 	public float Distance = 0.5f;

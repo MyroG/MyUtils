@@ -6,6 +6,7 @@ using VRC.Udon;
 
 namespace myro.utils
 {
+	[AddComponentMenu("MyUtils/Particle Effects/MyParticleSystemPlayer")]
 	public class MyParticleSystemPlayer : AMyAction
 	{
 		public ParticleSystem ParticleSystem;

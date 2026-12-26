@@ -9,6 +9,7 @@ using static VRC.SDKBase.VRCPlayerApi;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Attachment and Positioning/MyPlayerCameraAttacher")]
 	public class MyPlayerCameraAttacher : ABodyAttachmentUpdate
 	{
 		public override Vector3 GetTrackingPosition()

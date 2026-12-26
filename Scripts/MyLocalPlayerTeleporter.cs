@@ -4,6 +4,7 @@ using VRC.SDKBase;
 
 namespace myro.utils
 {
+	[AddComponentMenu("MyUtils/Player/MyLocalPlayerTeleporter")]
 	public class MyLocalPlayerTeleporter : AMyStatefulAction
 	{
 		public Transform TeleportLocation;

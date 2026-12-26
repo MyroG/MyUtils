@@ -4,6 +4,7 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
+[AddComponentMenu("MyUtils/Audio/My2DAudioDistanceAdjuster")]
 public class My2DAudioDistanceAdjuster : UdonSharpBehaviour
 {
 	public AudioSource source;

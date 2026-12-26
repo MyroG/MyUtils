@@ -5,6 +5,7 @@ using VRC.SDK3.Rendering;
 using VRC.SDKBase;
 using VRC.Udon;
 
+[AddComponentMenu("MyUtils/Audio/MyAudioDistanceCuller")]
 public class MyAudioDistanceCuller : UdonSharpBehaviour
 {
 	private AudioSource _audioSource;

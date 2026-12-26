@@ -8,9 +8,11 @@ has_toc: false
 
 # Script reference
 
-Choose a category or jump directly to a component. Each component heading links to its UdonSharp source. Browse the [Scripts folder](https://github.com/MyroG/Myrop-Udon-dump/tree/master/Scripts) for the full collection.
+Choose a category or jump directly to a component. Each component heading links to its UdonSharp source. Browse the [Scripts folder](https://github.com/MyroG/MyUtils/tree/master/Scripts) for the full collection.
 
 See [Event settings]({% link event-settings.md %}) for **Execute On**, **Scope**, **Operation** and **On By Default**. The category pages cover the settings specific to each component.
+
+Look for **Public API** under each component to see which methods it supports. To control a receiver exclusively through custom events, set **Execute On → None**. You can also keep **Interact** or another automatic event enabled alongside custom events.
 
 ## [Objects and materials]({% link components/objects.md %})
 

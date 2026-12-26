@@ -5,6 +5,7 @@ using VRC.SDKBase;
 namespace myro.utils
 {
     [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
+    [AddComponentMenu("MyUtils/Object Movement and Respawning/MyGameObjectTeleporter")]
     public class MyGameObjectTeleporter : AMyAction
     {
         public Transform TeleportLocation;

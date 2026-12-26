@@ -5,6 +5,7 @@ using VRC.SDKBase;
 namespace myro.utils
 {
     [UdonBehaviourSyncMode(BehaviourSyncMode.NoVariableSync)]
+    [AddComponentMenu("MyUtils/Animation/MyAnimatorTrigger")]
     public class MyAnimatorTrigger : AMyAction
     {
         public Animator AnimatorReference;

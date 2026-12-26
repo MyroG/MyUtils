@@ -8,6 +8,7 @@ using static VRC.SDKBase.VRCPlayerApi;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Attachment and Positioning/MyTrackingDataRigidBodyAttacher")]
 	public class MyTrackingDataRigidBodyAttacher : ABodyAttachmentFixedUpdate
 	{
 		public TrackingDataType AttachToBone;

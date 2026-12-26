@@ -3,6 +3,7 @@ using VRC.SDKBase;
 
 namespace myro.utils
 {
+	[AddComponentMenu("MyUtils/Events and Logic/MyRandomEventSender")]
 	public class MyRandomEventSender : AMyEventSender
 	{
 		protected override void Execute()

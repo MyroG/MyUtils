@@ -8,6 +8,7 @@ using VRC.Udon;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Attachment and Positioning/MyGameObjectToPathAttacher")]
 	public class MyGameObjectToPathAttacher : UdonSharpBehaviour
 	{
 		private DataDictionary _sortedDistances;

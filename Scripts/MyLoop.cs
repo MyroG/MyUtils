@@ -9,6 +9,7 @@ namespace myro.utils
 	public enum ELoopUnit { Seconds, Frames }
 
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Events and Logic/MyLoop")]
 	public class MyLoop : UdonSharpBehaviour
 	{
 		public GameObject[] Targets;

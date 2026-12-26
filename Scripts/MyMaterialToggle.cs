@@ -6,6 +6,7 @@ using VRC.Udon;
 
 namespace myro.utils
 {
+	[AddComponentMenu("MyUtils/Objects and Materials/MyMaterialToggle")]
 	public class MyMaterialToggle : AMyStatefulAction
 	{
 		public MeshRenderer Renderer;

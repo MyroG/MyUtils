@@ -21,6 +21,7 @@ namespace myro.utils
 	}
 
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Objects and Materials/MyPlatformToggle")]
 	public class MyPlatformToggle : UdonSharpBehaviour
 	{
 		public EVR IsVR;

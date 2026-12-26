@@ -5,6 +5,7 @@ using UnityEngine;
 using VRC.SDKBase;
 using VRC.Udon;
 
+[AddComponentMenu("MyUtils/Audio/MyAudioLowPassFilterToggle")]
 public class MyAudioLowPassFilterToggle : AMyStatefulAction
 {
 	public AudioLowPassFilter LowPass;

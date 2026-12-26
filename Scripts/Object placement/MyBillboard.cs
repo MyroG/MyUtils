@@ -7,6 +7,7 @@ using VRC.Udon;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/UI and Display/MyBillboard")]
 	public class MyBillboard : UdonSharpBehaviour
 	{
 		public float ScaleOrigin;

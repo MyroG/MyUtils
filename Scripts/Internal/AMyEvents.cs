@@ -74,7 +74,19 @@ namespace myro.utils
                 Emit(false);
         }
 
-        public override void OnPlayerJoined(VRCPlayerApi player)
+		public override void OnStationEntered(VRCPlayerApi player)
+		{
+			if (player.isLocal && (EventType == EEventType.OnStationEntered || EventType == EEventType.OnStationEnteredExited))
+				Emit(true);
+		}
+
+		public override void OnStationExited(VRCPlayerApi player)
+		{
+			if (player.isLocal && (EventType == EEventType.OnStationExited || EventType == EEventType.OnStationEnteredExited))
+				Emit(false);
+		}
+
+		public override void OnPlayerJoined(VRCPlayerApi player)
         {
             if (!player.isLocal)
                 return;
@@ -109,6 +121,8 @@ namespace myro.utils
             if (EventType == EEventType.OnBecameInvisible || EventType == EEventType.OnBecameVisibleInvisible)
                 Emit(false);
         }
+
+		// public ov
 
         public void Trigger()
         {

@@ -7,7 +7,7 @@ nav_order: 10
 
 # Testing and debugging
 
-## [MyLowFrameRateSimulator](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyLowFrameRateSimulator.cs)
+## [MyLowFrameRateSimulator](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLowFrameRateSimulator.cs)
 
 Simulates a slow client by keeping the CPU busy each frame. Enable it only during local testing and remove it before publishing.
 

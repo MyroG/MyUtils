@@ -5,6 +5,7 @@ namespace myro.utils
 {
     public enum EAnimatorParameterType { Bool, Integer, Float }
 
+    [AddComponentMenu("MyUtils/Animation/MyAnimatorParameter")]
     public class MyAnimatorParameter : AMyStatefulAction
     {
         public Animator AnimatorReference;

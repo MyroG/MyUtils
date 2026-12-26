@@ -8,6 +8,7 @@ using static VRC.SDKBase.VRCPlayerApi;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Attachment and Positioning/MyBoneAttacher")]
 	public class MyBoneAttacher : ABodyAttachmentUpdate
 	{
 		public HumanBodyBones AttachToBone;

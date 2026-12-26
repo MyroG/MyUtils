@@ -15,6 +15,9 @@ nav_order: 3
 | Interact | The local player interacts with the GameObject. Requires a 3D Collider on the same GameObject. |
 | Trigger Enter / Trigger Exit | The local player enters or exits a trigger zone. Enable **Is Trigger** on a 3D Collider on the same GameObject as the behaviour. |
 | Trigger Enter Exit | Enter sends **On**, exit sends **Off**. |
+| On Station Entered | The local player sits in or enters the station. |
+| On Station Exited | The local player leaves the station. |
+| On Station Entered Exited | Entering sends **On** and leaving sends **Off**. |
 | Start | Once when the behaviour starts. |
 | On Enable / On Disable | The behaviour is enabled or disabled. |
 | On Enable Disable | Enable sends **On**, disable sends **Off**. |
@@ -25,6 +28,10 @@ nav_order: 3
 | None | No automatic event. Useful for receiving a custom event named `Trigger` or subscribing to a persistence key. |
 
 **Visibility events require a Renderer on the same GameObject as the Udon behaviour.** If the mesh is on a child, put the script on that child. A Renderer on a target in the **Game Objects** list won't trigger these events.
+
+**Station events require a VRCStation on the same GameObject as the MyUtils component.** A station on a parent or child won't trigger these events. Only the player using the station fires them.
+
+In **MyUtils Playground**, try **33 · Station** in the **Player events** row. Sit on the stool to light the lamp, then leave to turn it off. To reproduce it, add **MyGameObjectToggle** to a working station, assign the lamp under **Game Objects** and leave **On By Default** unchecked. Choose **On Station Entered Exited**, **Scope → Local** and **Operation → Follow Event**. Other players won't see your lamp change.
 
 ## Scope
 
@@ -49,6 +56,6 @@ Components with an on/off state expose **Operation** and **On By Default**. The 
 | Follow Event | Uses the incoming state. For **Trigger Enter Exit**, the target is active inside the zone. |
 | Follow Event (Inverted) | Reverses the incoming state. The target is active outside the zone. |
 
-For **Trigger Enter Exit**, **On Enable Disable** and **On Became Visible Invisible**, the Inspector offers both **Follow Event** options in place of **Toggle**. A standalone **Trigger Enter** or **Trigger Exit** still offers **Toggle**. **Set On** and **Set Off** are available for all events.
+For **Trigger Enter Exit**, **On Enable Disable**, **On Station Entered Exited** and **On Became Visible Invisible**, the Inspector offers both **Follow Event** options in place of **Toggle**. A standalone **Trigger Enter** or **Trigger Exit** still offers **Toggle**. **Set On** and **Set Off** are available for all events.
 
 See [Tips]({% link tips.md %}) for synchronization settings and prefab initialization.

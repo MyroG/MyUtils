@@ -8,6 +8,7 @@ using VRC.Udon;
 namespace myro.utils
 {
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Testing and Debugging/MyLowFrameRateSimulator")]
 	public class MyLowFrameRateSimulator : UdonSharpBehaviour
 	{
 		public int MaxFramerate;

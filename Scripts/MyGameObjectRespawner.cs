@@ -8,6 +8,7 @@ using VRC.Udon.Common;
 
 namespace myro.utils
 {
+	[AddComponentMenu("MyUtils/Object Movement and Respawning/MyGameObjectRespawner")]
 	public class MyGameObjectRespawner : AMyStatefulAction
 	{
 

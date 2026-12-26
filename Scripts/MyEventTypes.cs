@@ -16,7 +16,10 @@ namespace myro.utils
         PlayerRespawn = 11,
         OnBecameVisible = 12,
         OnBecameInvisible = 13,
-        OnBecameVisibleInvisible = 14
+        OnBecameVisibleInvisible = 14,
+		OnStationEntered = 15,
+		OnStationExited = 16,
+		OnStationEnteredExited = 17,
     }
 
     public enum ESyncMode

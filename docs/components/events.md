@@ -9,7 +9,7 @@ nav_order: 9
 
 [MyEventSender](#myeventsender) · [MyRandomEventSender](#myrandomeventsender) · [MyLoop](#myloop) · [MyLogicGate](#mylogicgate)
 
-## [MyEventSender](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyEventSender.cs)
+## [MyEventSender](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyEventSender.cs)
 
 Sends a custom event to every assigned GameObject. Use **Scope → Local**.
 
@@ -20,9 +20,13 @@ Sends a custom event to every assigned GameObject. Use **Scope → Local**.
 - **Randomize** — Makes one roll for the entire target list each time the sender fires.
 - **Probability (%)** — Appears when **Randomize** is enabled. At `25`, there's a one-in-four chance that all targets receive the event. Otherwise none do.
 
-[Delay an event]({% link examples/delay.md %}) · [Browse callable methods]({% link public-api.md %})
+### Public API
 
-## [MyRandomEventSender](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyRandomEventSender.cs)
+- `Trigger()` — Runs the sender once, including its probability check and delay. The outgoing event uses **Event Name**, which can be different from `Trigger`.
+
+From **MyEventSender**, target the GameObject holding **MyEventSender** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+
+## [MyRandomEventSender](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyRandomEventSender.cs)
 
 Picks one GameObject per trigger. Use **Scope → Local**.
 
@@ -31,9 +35,13 @@ Picks one GameObject per trigger. Use **Scope → Local**.
 - **Delay** — Choose **No Delay**, **Seconds** or **Frames**. The sender picks the target before the delay starts.
 - **Seconds** or **Frames** — How long to wait before delivery. Zero sends immediately and fractional frame counts round up.
 
-[Compare the two randomization options]({% link examples/random.md %})
+### Public API
 
-## [MyLoop](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyLoop.cs)
+- `Trigger()` — Picks one assigned target and schedules the configured event for it. Each call makes a fresh choice.
+
+From **MyEventSender**, target the GameObject holding **MyRandomEventSender** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+
+## [MyLoop](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLoop.cs)
 
 Repeats a local event while the GameObject is active. The first event fires after one interval. Disable the loop's GameObject to stop it.
 
@@ -43,9 +51,7 @@ Repeats a local event while the GameObject is active. The first event fires afte
 - **Event Timing** — **Update** runs the tick during the regular update phase. Choose **Late Update** to run it after the frame's regular updates.
 - **Interval** — The wait between ticks. Use `1` with **Seconds** to toggle once per second. Frame counts round up to at least one frame.
 
-[Make a lamp blink]({% link examples/loop.md %})
-
-## [MyLogicGate](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyLogicGate.cs)
+## [MyLogicGate](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLogicGate.cs)
 
 Checks which GameObjects are active and applies the result to every output. Use **Scope → Local**. Send `Trigger` whenever an input changes so the gate checks again.
 
@@ -59,4 +65,10 @@ Checks which GameObjects are active and applies the result to every output. Use 
 - **Inputs** — A GameObject counts as active only if its parents are also active. If any slot is empty, the gate leaves the outputs unchanged.
 - **Outputs** — The GameObjects to activate when the rule passes and deactivate when it fails.
 
-[Build a two-switch door]({% link examples/door.md %}) · [Count active inputs]({% link examples/count.md %})
+In **MyUtils Playground**, try **34 · Pressure plates** in the **Trigger zones** row. Each plate turns on its own indicator and leaves it on. The gate uses **At Most** with a threshold of **2** to keep the door active while zero, one or two indicators are lit. The third distinct plate deactivates the door and its collider. **Reset** clears all three indicators and closes the door.
+
+### Public API
+
+- `Trigger()` — Reads the current inputs and updates all outputs. Call it after changing an input to recalculate the result.
+
+From **MyEventSender**, target the GameObject holding **MyLogicGate** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.

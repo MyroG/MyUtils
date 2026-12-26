@@ -3,6 +3,7 @@ using VRC.SDKBase;
 
 namespace myro.utils
 {
+    [AddComponentMenu("MyUtils/Objects and Materials/MyGameObjectToggle")]
     public class MyGameObjectToggle : AMyStatefulAction
     {
         public GameObject[] GameObjects;

@@ -17,6 +17,7 @@ namespace myro.utils
 	/// This script can be used to adjust the volume and the pitch of an audio source based on the speed of the player
 	/// </summary>
 	[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+	[AddComponentMenu("MyUtils/Audio/MyAudioSpeedAdjuster")]
 	public class MyAudioSpeedAdjuster : UdonSharpBehaviour
 	{
 		public AudioSource AudioSourceReference;
