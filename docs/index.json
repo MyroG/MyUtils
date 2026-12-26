@@ -1,0 +1,29 @@
+{
+  "name": "MyUtils",
+  "id": "com.myrog.myutils.repo",
+  "url": "https://myrog.github.io/MyUtils/index.json",
+  "author": "MyroP",
+  "packages": {
+    "com.myrog.myutils": {
+      "versions": {
+        "1.0.0": {
+          "name": "com.myrog.myutils",
+          "displayName": "MyUtils",
+          "version": "1.0.0",
+          "unity": "2022.3",
+          "description": "UdonSharp components for building interactions and logic in VRChat worlds without writing code.",
+          "author": {
+            "name": "MyroP",
+            "url": "https://github.com/MyroG"
+          },
+          "license": "MIT",
+          "documentationUrl": "https://myrog.github.io/MyUtils/",
+          "vpmDependencies": {
+            "com.vrchat.worlds": ">=3.10.5"
+          },
+          "url": "https://github.com/MyroG/MyUtils/releases/download/v1.0.0/com.myrog.myutils-1.0.0.zip"
+        }
+      }
+    }
+  }
+}
