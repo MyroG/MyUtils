@@ -6,6 +6,8 @@
 
 A collection of components allowing you to implement basic interactions and functionalities, from basic toggles to basic logic. Search for `My` in **Add Component** to find them in Unity.
 
+![MyUtils overview](docs/img/intro.png)
+
 [Quick start - Build a mirror toggle](https://myrog.github.io/MyUtils/quickstart.html) · [Browse components](https://myrog.github.io/MyUtils/components.html)
 
 ## How does it work?
