@@ -11,7 +11,7 @@ nav_order: 5
 
 ## [MyPlayerTeleporter](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyPlayerTeleporter.cs)
 
-Teleports the local player. Use **Scope → Local**.
+Choose **Local** for a personal teleport or **Instance Wide** to bring everyone currently in the instance to the destination.
 
 - **Teleport Location** — Place this Transform where the player should arrive and rotate it to set their facing direction. Keep it clear of any return trigger.
 
@@ -19,11 +19,11 @@ Teleports the local player. Use **Scope → Local**.
 
 - `Trigger()` — Moves the local player to **Teleport Location** and applies its rotation.
 
-From **MyEventSender**, target the GameObject holding **MyPlayerTeleporter** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyPlayerTeleporter** and set **Event Name** to `Trigger`.
 
 ## [MyLocalPlayerTeleporter](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLocalPlayerTeleporter.cs)
 
-Teleports the local player and optionally calls a custom event afterwards. Use **Scope → Local** for personal travel.
+Teleports the local player and optionally calls a custom event afterwards. With **Instance Wide**, each client teleports its own player and runs the optional follow-up event.
 
 - **Teleport Location** — The Transform that supplies the landing position and facing direction.
 - **Keep Momentum** — Uncheck to set velocity to zero after teleporting. When checked, the script leaves velocity alone.
@@ -32,15 +32,13 @@ Teleports the local player and optionally calls a custom event afterwards. Use *
 
 ### Public API
 
-Call these methods from UdonSharp or enter the name without parentheses in **MyEventSender → Event Name**. `SetOn()`, `SetOff()` and `Toggle()` respect **Scope** and bypass **Operation**.
+- `Trigger()` — Teleports the player, applies **Keep Momentum** and sends the optional event to **Behaviour**.
 
-- `SetOn()` — Sets the state to on and teleports the local player.
-- `SetOff()` — Sets the state to off and also teleports the local player.
-- `Toggle()` — Flips the state and teleports to the same destination.
+From **MyEventSender**, target the GameObject holding **MyLocalPlayerTeleporter** and set **Event Name** to `Trigger`.
 
 ## [MyPlayerLauncher](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyPlayerLauncher.cs)
 
-Changes the local player's velocity. Use **Scope → Local**.
+Launches the player who activates it with **Local**, or everyone currently in the instance with **Instance Wide**.
 
 - **Velocity** — The launch vector in world space. For example, `(0, 8, 0)` launches the player straight up.
 - **Replace Velocity** — Check this for a consistent launch regardless of approach speed. Leave it unchecked to add the launch vector to the player's current movement. An upward boost then preserves their horizontal momentum.
@@ -49,7 +47,7 @@ Changes the local player's velocity. Use **Scope → Local**.
 
 - `Trigger()` — Launches the local player using **Velocity** and **Replace Velocity**.
 
-From **MyEventSender**, target the GameObject holding **MyPlayerLauncher** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyPlayerLauncher** and set **Event Name** to `Trigger`.
 
 ## [MyAvatarScaleEnforcer](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyAvatarScaleEnforcer.cs)
 

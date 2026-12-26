@@ -35,15 +35,17 @@ In **MyUtils Playground**, try **33 · Station** in the **Player events** row. S
 
 ## Scope
 
-| Scope | Behaviour |
-| --- | --- |
-| **Local** | Only affects the local player. |
-| **Instance Wide** | Syncs the on/off state across the instance. |
-| **Player Persistence** | Saves an on/off state per player across visits to the world. Components using the same **Persistence Key** subscribe to updates and apply the saved state together. |
+Stateful components such as **MyGameObjectToggle** remember an on/off state. One-shot actions such as **MyAnimatorTrigger** run once each time they receive an event.
 
-Use **Local** for one-shot actions such as **MyPlayerTeleporter**, **MyAnimatorTrigger**, **MyParticleSystemPlayer** and **MyEventSender**. They currently only execute locally.
+| Scope | Stateful components | One-shot actions |
+| --- | --- | --- |
+| **Local** | Changes the state on your client. | Runs on your client. |
+| **Instance Wide** | Syncs the current state, including for players who join later. | Runs on all current clients. Players who join later won't replay the event. |
+| **Player Persistence** | Saves each player's preference across visits. Components sharing a **Persistence Key** follow the same saved value. | Unavailable. |
 
-With **Instance Wide**, the last event wins. If two players are in a trigger zone and one leaves, the exit event can disable the target for both. Repeated **Toggle** interactions can also reapply the same state. Test shared toggles with multiple clients.
+For example, use **Instance Wide** on a door toggle if everyone should see the door open. A one-shot sound can play for everyone present when the door opens without playing again for someone who joins later.
+
+With a shared toggle, the last state change wins. If two players enter a trigger zone and one leaves, the exit event can disable the target for both. Test shared toggles with multiple clients.
 
 ## Operation
 

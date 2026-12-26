@@ -9,11 +9,14 @@ namespace myro.utils
     {
         protected override void HandleEvent(bool eventState)
         {
-            if (SyncMode == ESyncMode.Local)
-                Execute();
+			if (SyncMode == ESyncMode.Local)
+				Execute();
+			else if (SyncMode == ESyncMode.InstanceWide)
+				SendCustomNetworkEvent(NetworkEventTarget.All, nameof(ExecuteNetworked));
         }
 
-		protected override void SetComponentState(bool state)
+		[NetworkCallable]
+		public void ExecuteNetworked()
 		{
 			Execute();
 		}

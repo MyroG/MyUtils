@@ -9,7 +9,7 @@ nav_order: 8
 
 ## [MyParticleSystemPlayer](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyParticleSystemPlayer.cs)
 
-Plays an effect at its current position, at a marker or at the local player's position. Use **Scope → Local**.
+Plays an effect at its current position, at a marker or at the local player's position.
 
 - **Particle System** — The effect to play.
 - **Place Particle System On Player** — Moves the effect to the local player's position just before playback. This takes priority over **Position Override**.
@@ -19,4 +19,4 @@ Plays an effect at its current position, at a marker or at the local player's po
 
 - `Trigger()` — Applies the placement settings and plays the Particle System.
 
-From **MyEventSender**, target the GameObject holding **MyParticleSystemPlayer** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyParticleSystemPlayer** and set **Event Name** to `Trigger`.

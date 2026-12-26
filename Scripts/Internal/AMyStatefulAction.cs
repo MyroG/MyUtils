@@ -1,6 +1,7 @@
 using Newtonsoft.Json.Linq;
 using UdonSharp;
 using UnityEngine;
+using VRC.SDK3.Persistence;
 using VRC.SDK3.UdonNetworkCalling;
 using VRC.SDKBase;
 using VRC.Udon.Common;
@@ -10,7 +11,11 @@ namespace myro.utils
 {
     public abstract class AMyStatefulAction : AMyEvents
     {
-        public EStateOperation Operation = EStateOperation.Toggle;
+		[Tooltip("Components using the same boolean key publish and subscribe to the local player's data.")]
+		public string PersistenceKey;
+		private bool _isPersistenceReady;
+		
+		public EStateOperation Operation = EStateOperation.Toggle;
         public bool DefaultState;
 
         [UdonSynced] private bool _networkState;
@@ -19,6 +24,11 @@ namespace myro.utils
 
         protected override void OnInitializeEarly()
         {
+			if (SyncMode == ESyncMode.PlayerPersistence && !HasPersistenceKey())
+			{
+				Debug.LogError("[MyroUtils] Persistent mode requires a non-empty key.", this);
+			}
+
 			if (SyncMode == ESyncMode.Local)
 			{
 				SetComponentState(DefaultState);
@@ -55,16 +65,6 @@ namespace myro.utils
         {
             SetComponentState(ResolveOperation(operation, GetComponentState(), eventState));
         }
-
-        protected override void RestorePersistentState(bool hasValue, bool value)
-        {
-            SetComponentState(hasValue ? value : DefaultState);
-        }
-
-        protected override void ReceivePersistentState(bool value)
-        {
-			Execute(value);
-		}
 
         protected override void SetComponentState(bool state)
         {
@@ -129,6 +129,60 @@ namespace myro.utils
 		public void Toggle()
 		{
 			SetComponentState(!GetComponentState());
+		}
+
+		protected bool HasPersistenceKey()
+		{
+			return !string.IsNullOrEmpty(PersistenceKey);
+		}
+
+		protected bool IsPersistenceReady()
+		{
+			return _isPersistenceReady;
+		}
+
+		protected bool GetPersistentValue()
+		{
+			if (!_isPersistenceReady || !HasPersistenceKey())
+				return false;
+
+			if (PlayerData.TryGetBool(Networking.LocalPlayer, PersistenceKey, out bool value))
+				return value;
+			return false;
+		}
+
+		protected void SetPersistentValue(bool value)
+		{
+			if (!_isPersistenceReady || !HasPersistenceKey())
+				return;
+
+			PlayerData.SetBool(PersistenceKey, value);
+		}
+
+		public override void OnPlayerRestored(VRCPlayerApi player)
+		{
+			if (!player.isLocal || SyncMode != ESyncMode.PlayerPersistence || !HasPersistenceKey())
+				return;
+
+			_isPersistenceReady = true;
+
+			if (PlayerData.TryGetBool(player, PersistenceKey, out bool value))
+			{
+				SetComponentState(value);
+			}
+		}
+
+		public override void OnPlayerDataUpdated(VRCPlayerApi player, PlayerData.Info[] infos)
+		{
+			if (!player.isLocal || SyncMode != ESyncMode.PlayerPersistence || !HasPersistenceKey())
+				return;
+
+			_isPersistenceReady = true;
+
+			if (PlayerData.TryGetBool(player, PersistenceKey, out bool value))
+			{
+				SetComponentState(value);
+			}
 		}
 	}
 }

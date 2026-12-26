@@ -26,12 +26,18 @@ namespace myro.utils
 
 			for (int i = 0; i < _initialPositions.Length; i++)
 			{
+				if (_allGameObjects[i] == null)
+					continue;
+
 				_allGameObjects[i].transform.localPosition = _initialPositions[i];
 				_allGameObjects[i].transform.localRotation = _initialRotations[i];
 			}
 
 			for (int i = 0; i < _syncedObjects.Length; i++)
 			{
+				if (_syncedObjects[i] == null)
+					continue;
+
 				if (!Networking.IsOwner(_syncedObjects[i].gameObject))
 					Networking.SetOwner(Networking.LocalPlayer, _syncedObjects[i].gameObject);
 				_syncedObjects[i].transform.localPosition = _initialPositionsSynced[i];
@@ -46,6 +52,9 @@ namespace myro.utils
 
 			for (int i = 0; i < _initialPositions.Length; i++)
 			{
+				if (_allGameObjects[i] == null)
+					continue;
+
 				_initialPositions[i] = _allGameObjects[i].transform.localPosition;
 				_initialRotations[i] = _allGameObjects[i].transform.localRotation;
 			}
@@ -56,6 +65,9 @@ namespace myro.utils
 
 			for (int i = 0; i < _initialPositionsSynced.Length; i++)
 			{
+				if (_syncedObjects[i] == null)
+					continue;
+
 				_initialPositionsSynced[i] = _syncedObjects[i].transform.localPosition;
 				_initialRotationsSynced[i] = _syncedObjects[i].transform.localRotation;
 			}

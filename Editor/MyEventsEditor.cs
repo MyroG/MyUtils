@@ -52,6 +52,16 @@ namespace myro.utils
 			serializedObject.ApplyModifiedProperties();
 		}
 
+		private static readonly GUIContent[] ActionScopeLabels = { new GUIContent("Local"), new GUIContent("Instance Wide") };
+		private static readonly int[] ActionScopes = { (int)ESyncMode.Local, (int)ESyncMode.InstanceWide };
+
+		private static string GetActionSyncWarning(ESyncMode scope, Networking.SyncType method)
+		{
+			if (scope == ESyncMode.InstanceWide && method == Networking.SyncType.None)
+				return "Instance Wide sends network events. Set Synchronization Method to Manual or Continuous.";
+			return null;
+		}
+
 		private static string GetSyncWarning(ESyncMode scope, Networking.SyncType method)
 		{
 			var expected = scope == ESyncMode.InstanceWide ? Networking.SyncType.Manual : Networking.SyncType.None;
@@ -103,8 +113,6 @@ namespace myro.utils
 		{
 			var eventType = serializedObject.FindProperty("EventType");
 			var syncMode = serializedObject.FindProperty("SyncMode");
-			var key = serializedObject.FindProperty("PersistenceKey");
-
 			EditorGUILayout.LabelField("Event", EditorStyles.boldLabel);
 			EditorGUI.BeginChangeCheck();
 
@@ -130,28 +138,31 @@ namespace myro.utils
 			if (MissingStation(owner, type))
 				EditorGUILayout.HelpBox("Station events require a VRCStation on this GameObject. Add one or move this behaviour to the station.", MessageType.Warning);
 
-			EditorGUILayout.PropertyField(
-				syncMode, new GUIContent("Scope"));
+			bool oneShot = target is AMyAction;
+			if (oneShot)
+				EditorGUI.IntPopup(EditorGUILayout.GetControlRect(), syncMode, ActionScopeLabels, ActionScopes, new GUIContent("Scope"));
+			else
+				EditorGUILayout.PropertyField(syncMode, new GUIContent("Scope"));
 
-			if (target is AMyAction && (ESyncMode)syncMode.intValue != ESyncMode.Local)
+			var scope = (ESyncMode)syncMode.intValue;
+			if (oneShot && scope == ESyncMode.PlayerPersistence)
 			{
-				EditorGUILayout.HelpBox("Set Scope to Local. This action ignores events in other scopes.", MessageType.Error);
+				EditorGUILayout.HelpBox("This action has Player Persistence saved. Choose Local or Instance Wide to enable it.", MessageType.Error);
 				return;
 			}
 
-			if (target is AMyStatefulAction action)
+			var backing = UdonSharpEditorUtility.GetBackingUdonBehaviour((AMyEvents)target);
+			if (backing != null)
 			{
-				var backing = UdonSharpEditorUtility.GetBackingUdonBehaviour(action);
-				if (backing != null)
-				{
-					var warning = GetSyncWarning((ESyncMode)syncMode.intValue, backing.SyncMethod);
-					if (warning != null)
-						EditorGUILayout.HelpBox(warning, MessageType.Warning);
-				}
+				var warning = oneShot ? GetActionSyncWarning(scope, backing.SyncMethod)
+					: GetSyncWarning(scope, backing.SyncMethod);
+				if (warning != null)
+					EditorGUILayout.HelpBox(warning, MessageType.Warning);
 			}
 
-			if ((ESyncMode)syncMode.intValue == ESyncMode.PlayerPersistence)
+			if (target is AMyStatefulAction && scope == ESyncMode.PlayerPersistence)
 			{
+				var key = serializedObject.FindProperty("PersistenceKey");
 				EditorGUILayout.PropertyField(key);
 
 				if (string.IsNullOrWhiteSpace(key.stringValue))

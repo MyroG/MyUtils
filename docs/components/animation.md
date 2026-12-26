@@ -28,7 +28,7 @@ Call these methods from UdonSharp or enter the name without parentheses in **MyE
 
 ## [MyAnimatorTrigger](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyAnimatorTrigger.cs)
 
-Fires an Animator trigger each time the event runs. Use **Scope → Local**.
+Fires an Animator trigger each time the event runs.
 
 - **Animator Reference** — The Animator that should receive the trigger.
 - **Parameter Name** — The exact name of a **Trigger** parameter, such as `RingBell`. The Animator Controller determines which transition it fires.
@@ -37,4 +37,4 @@ Fires an Animator trigger each time the event runs. Use **Scope → Local**.
 
 - `Trigger()` — Fires the named trigger on the assigned Animator.
 
-From **MyEventSender**, target the GameObject holding **MyAnimatorTrigger** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyAnimatorTrigger** and set **Event Name** to `Trigger`.

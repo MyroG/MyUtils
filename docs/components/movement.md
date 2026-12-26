@@ -11,7 +11,7 @@ nav_order: 6
 
 ## [MyGameObjectTeleporter](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyGameObjectTeleporter.cs)
 
-Moves a GameObject to a destination in world space. Use **Scope → Local**.
+Moves a GameObject to a destination in world space.
 
 - **Teleport Location** — A Transform that provides the destination position and rotation.
 - **Game Object To Teleport** — The object to move. Its scale stays unchanged.
@@ -20,7 +20,7 @@ Moves a GameObject to a destination in world space. Use **Scope → Local**.
 
 - `Trigger()` — Moves **Game Object To Teleport** to the position and rotation of **Teleport Location**.
 
-From **MyEventSender**, target the GameObject holding **MyGameObjectTeleporter** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyGameObjectTeleporter** and set **Event Name** to `Trigger`.
 
 ## [MyGameObjectRespawner](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyGameObjectRespawner.cs)
 
@@ -31,8 +31,6 @@ Returns objects to the local positions and rotations they had when the component
 
 ### Public API
 
-Call these methods from UdonSharp or enter the name without parentheses in **MyEventSender → Event Name**. `SetOn()`, `SetOff()` and `Toggle()` respect **Scope** and bypass **Operation**.
+- `Trigger()` — Returns the assigned objects to their saved starting positions and rotations.
 
-- `SetOn()` — Sets the state to on and resets the objects.
-- `SetOff()` — Sets the state to off and also resets the objects.
-- `Toggle()` — Flips the state and resets the objects either way.
+From **MyEventSender**, target the GameObject holding **MyGameObjectRespawner** and set **Event Name** to `Trigger`.

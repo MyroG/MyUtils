@@ -11,9 +11,7 @@ namespace myro.utils
         public EEventType EventType = EEventType.None;
         public ESyncMode SyncMode = ESyncMode.Local;
 
-        [Tooltip("Components using the same boolean key publish and subscribe to the local player's data.")]
-        public string PersistenceKey;
-		private bool _isPersistenceReady;
+        
 		private bool _isInitialized;
 
         protected void _Initialize()
@@ -25,10 +23,6 @@ namespace myro.utils
 			// It should not be possible to interact with objects if the event type isn't set to "Interact"
 			DisableInteractive = EventType != EEventType.Interact;
 
-            if (SyncMode == ESyncMode.PlayerPersistence && !HasPersistenceKey())
-			{
-				Debug.LogError("[MyroUtils] Persistent mode requires a non-empty key.", this);
-			}
 			OnInitializeEarly();
 		}
 
@@ -140,64 +134,6 @@ namespace myro.utils
 		protected virtual void SetComponentState(bool state) { }
 
 		public virtual void ResetState() { }
-
-
-		protected bool HasPersistenceKey()
-        {
-            return !string.IsNullOrEmpty(PersistenceKey);
-        }
-
-        protected bool IsPersistenceReady()
-        {
-            return _isPersistenceReady;
-        }
-
-        protected bool GetPersistentValue()
-        {
-            if (!_isPersistenceReady || !HasPersistenceKey())
-				return false;
-
-			if (PlayerData.TryGetBool(Networking.LocalPlayer, PersistenceKey, out bool value))
-				return value;
-			return false;
-        }
-
-        protected void SetPersistentValue(bool value)
-        {
-			if (!_isPersistenceReady || !HasPersistenceKey())
-				return;
-
-			PlayerData.SetBool(PersistenceKey, value);
-        }
-
-        public override void OnPlayerRestored(VRCPlayerApi player)
-        {
-            if (!player.isLocal || SyncMode != ESyncMode.PlayerPersistence || !HasPersistenceKey())
-                return;
-
-			_isPersistenceReady = true;
-
-			if (PlayerData.TryGetBool(player, PersistenceKey, out bool value))
-			{
-				SetComponentState(value);
-			}
-        }
-
-        public override void OnPlayerDataUpdated(VRCPlayerApi player, PlayerData.Info[] infos)
-        {
-            if (!player.isLocal || SyncMode != ESyncMode.PlayerPersistence || !HasPersistenceKey())
-                return;
-
-			_isPersistenceReady = true;
-
-            if (PlayerData.TryGetBool(player, PersistenceKey, out bool value))
-			{
-				SetComponentState(value);
-			}		
-		}
-
-        protected virtual void RestorePersistentState(bool hasValue, bool value) { }
-        protected virtual void ReceivePersistentState(bool value) { }
 		protected virtual void OnInit() { }
 	}
 }

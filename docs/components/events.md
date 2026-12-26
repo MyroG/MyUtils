@@ -11,7 +11,9 @@ nav_order: 9
 
 ## [MyEventSender](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyEventSender.cs)
 
-Sends a custom event to every assigned GameObject. Use **Scope → Local**.
+Sends a custom event to every assigned GameObject.
+
+> **Keep randomized events local.** When **Randomize** is enabled, set **Scope → Local**. With **Instance Wide**, each client rolls independently, so the same interaction can fire the event for some players and skip it for others.
 
 - **Targets** — Assign the GameObjects holding the receiving Udon behaviours. Each behaviour on each target receives the event.
 - **Event Name** — The exact method name without parentheses. The default is `Trigger`. Use `SetOff`, for example, to turn off a mirror when the player leaves a room.
@@ -24,11 +26,13 @@ Sends a custom event to every assigned GameObject. Use **Scope → Local**.
 
 - `Trigger()` — Runs the sender once, including its probability check and delay. The outgoing event uses **Event Name**, which can be different from `Trigger`.
 
-From **MyEventSender**, target the GameObject holding **MyEventSender** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyEventSender** and set **Event Name** to `Trigger`.
 
 ## [MyRandomEventSender](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyRandomEventSender.cs)
 
-Picks one GameObject per trigger. Use **Scope → Local**.
+Picks one GameObject per trigger.
+
+> **Keep random selection local.** Set **Scope → Local**. With **Instance Wide**, each client picks a target independently, so players can see different objects respond to the same interaction.
 
 - **Targets** — Each assigned slot has equal odds. Empty slots are skipped. The same target can be picked twice in a row.
 - **Event Name** — The custom event sent to every Udon behaviour on the chosen GameObject. For example, send `SetOn` to one of three sound players.
@@ -39,11 +43,11 @@ Picks one GameObject per trigger. Use **Scope → Local**.
 
 - `Trigger()` — Picks one assigned target and schedules the configured event for it. Each call makes a fresh choice.
 
-From **MyEventSender**, target the GameObject holding **MyRandomEventSender** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyRandomEventSender** and set **Event Name** to `Trigger`.
 
 ## [MyLoop](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLoop.cs)
 
-Repeats a local event while the GameObject is active. The first event fires after one interval. Disable the loop's GameObject to stop it.
+Repeats a local event while the GameObject is active. The first event fires after one interval. Disable the loop's GameObject to stop it. If you re-enable it before the next scheduled tick, the loop resumes on that tick without waiting a full interval.
 
 - **Targets** — Every Udon behaviour on these GameObjects receives each tick.
 - **Event Name** — The method to call each time. Use `Toggle` on a **MyGameObjectToggle** controller to blink a lamp.
@@ -53,7 +57,7 @@ Repeats a local event while the GameObject is active. The first event fires afte
 
 ## [MyLogicGate](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLogicGate.cs)
 
-Checks which GameObjects are active and applies the result to every output by toggling the GameObjects listed in **Outputs**. Send the event `Trigger` whenever an input changes so the gate checks again.
+Evaluates the active state of the input GameObjects and enables or disables all outputs based on the selected gate. Send the event `Trigger` whenever an input changes so the gate checks again.
 
 - **Gate** — Select the rule that turns the outputs on.
   - **AND** requires all inputs to be active. **OR** requires at least one.
@@ -71,4 +75,4 @@ In **MyUtils Playground**, try **34 · Pressure plates** in the **Trigger zones*
 
 - `Trigger()` — Reads the current inputs and updates all outputs. Call it after changing an input to recalculate the result.
 
-From **MyEventSender**, target the GameObject holding **MyLogicGate** and set **Event Name** to `Trigger`. Use **Scope → Local** on the receiver.
+From **MyEventSender**, target the GameObject holding **MyLogicGate** and set **Event Name** to `Trigger`.

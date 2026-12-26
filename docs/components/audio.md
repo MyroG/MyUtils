@@ -25,7 +25,7 @@ Call these methods from UdonSharp or enter the name without parentheses in **MyE
 
 ## [MyAudioSourcePlayer](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyAudioSourcePlayer.cs)
 
-Turning the player on starts the clip. Turning it off stops playback. For a button that replays a sound on every press, choose **Operation → Set On** and leave **Play Only Once** unchecked.
+Turning the player on starts the clip. Turning it off stops playback. For a button that replays a sound on every press, choose **Operation → Set On**, enable **Restart Audio Source When Retriggered** and leave **Play Only Once** unchecked.
 
 - **Audio Source Instance** — The Audio Source with the clip to play.
 - **Restart Audio Source When Retriggered** — If checked, another **On** restarts the clip from the beginning. If unchecked, a playing clip continues uninterrupted.
