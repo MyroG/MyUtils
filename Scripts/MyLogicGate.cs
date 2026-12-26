@@ -16,13 +16,13 @@ namespace myro.utils
 		public GameObject[] Inputs;
 		public GameObject[] Outputs;
 
-		private bool _evaluating;
+		private bool _evaluating; //Just a boolean check to prevent executing recursive configs
 
 		protected override void Execute()
 		{
 			if (_evaluating || Inputs == null || Inputs.Length == 0 || Outputs == null)
 				return;
-			if (Gate == ELogicGate.NOT && Inputs.Length != 1)
+			if (Gate == ELogicGate.NOT && Inputs.Length != 1) //NOT only works with one input
 				return;
 
 			int active = 0;
@@ -54,8 +54,12 @@ namespace myro.utils
 
 			_evaluating = true;
 			foreach (GameObject output in Outputs)
+			{
 				if (Utilities.IsValid(output) && output.activeSelf != result)
+				{
 					output.SetActive(result);
+				}
+			}
 			_evaluating = false;
 		}
 	}

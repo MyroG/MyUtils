@@ -53,7 +53,7 @@ Repeats a local event while the GameObject is active. The first event fires afte
 
 ## [MyLogicGate](https://github.com/MyroG/MyUtils/blob/master/Scripts/MyLogicGate.cs)
 
-Checks which GameObjects are active and applies the result to every output. Use **Scope → Local**. Send `Trigger` whenever an input changes so the gate checks again.
+Checks which GameObjects are active and applies the result to every output by toggling the GameObjects listed in **Outputs**. Send the event `Trigger` whenever an input changes so the gate checks again.
 
 - **Gate** — Select the rule that turns the outputs on.
   - **AND** requires all inputs to be active. **OR** requires at least one.
