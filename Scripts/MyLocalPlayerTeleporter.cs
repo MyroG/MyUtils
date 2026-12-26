@@ -5,7 +5,7 @@ using VRC.SDKBase;
 namespace myro.utils
 {
 	[AddComponentMenu("MyUtils/Player/MyLocalPlayerTeleporter")]
-	public class MyLocalPlayerTeleporter : AMyStatefulAction
+	public class MyLocalPlayerTeleporter : AMyAction
 	{
 		public Transform TeleportLocation;
 		public bool KeepMomentum = true;
@@ -14,7 +14,7 @@ namespace myro.utils
 		public UdonSharpBehaviour Behaviour;
 		public string EventString;
 
-		protected override void Execute(bool state)
+		protected override void Execute()
 		{
 			Networking.LocalPlayer.TeleportTo(TeleportLocation.position, TeleportLocation.rotation);
 			if (!KeepMomentum)

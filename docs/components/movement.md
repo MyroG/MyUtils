@@ -29,8 +29,6 @@ Returns objects to the local positions and rotations they had when the component
 - **All Game Objects** — Assign ordinary GameObjects here.
 - **Synced Objects** — Assign the **VRC Object Sync** components of networked objects here. The local player takes ownership if needed before moving them.
 
-Fill every slot. Both on and off reset the objects, so the two states don't represent different destinations.
-
 ### Public API
 
 Call these methods from UdonSharp or enter the name without parentheses in **MyEventSender → Event Name**. `SetOn()`, `SetOff()` and `Toggle()` respect **Scope** and bypass **Operation**.

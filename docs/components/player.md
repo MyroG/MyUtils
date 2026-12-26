@@ -30,8 +30,6 @@ Teleports the local player and optionally calls a custom event afterwards. Use *
 - **Behaviour** — Optional UdonSharp behaviour to notify after teleporting.
 - **Event String** — The exact custom event name to send to that behaviour, without parentheses.
 
-**Watch for an immediate teleport.** Both on and off perform the teleport. Applying the initial local state can move the player as soon as the component initializes, even with **On By Default** unchecked. For a doorway that only fires on entry, use [MyPlayerTeleporter](#myplayerteleporter).
-
 ### Public API
 
 Call these methods from UdonSharp or enter the name without parentheses in **MyEventSender → Event Name**. `SetOn()`, `SetOff()` and `Toggle()` respect **Scope** and bypass **Operation**.
