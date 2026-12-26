@@ -23,7 +23,7 @@ This is a collection of components I started writing back in 2022–2023 and kep
 - The `Example Scene` folder, which contains the playground for most components. Placing all components by hand, including the Game of Life demo, would have taken me weeks, so I used AI to generate that scene. This also makes it easier for me to add more test cases in case I add more components in the future.
 - The overall structure of the documentation, which was generated, but some parts I didn't like were rewritten by me.
 
-Should you disclose AI usage if you use this prefab in your world? Probably not, since using the prefab itself doesn't necessarily mean your world contains AI-generated content visible to users, unless you also include AI-generated assets from the demo scene. Personally, I believe my disclosure here is sufficient.
+Should you disclose AI usage if you use this prefab in your world? Using the prefab itself doesn't necessarily mean your world contains AI-generated content visible to users, since the runtime components were written by me, unless you also include AI-generated content from the demo scene. Personally, I believe the disclosure provided here is sufficient, but that's up to you to decide.
 
 ## License & Credits
 Released under the [MIT License](https://github.com/MyroG/MyUtils/blob/master/LICENSE).

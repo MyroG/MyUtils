@@ -224,7 +224,7 @@ MonoBehaviour:
       Data: 12|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: myro.utils.EAttachTo, Assembly-CSharp
+      Data: myro.utils.EAttachTo, MyUtils.Runtime
     - Name: 
       Entry: 8
       Data: 

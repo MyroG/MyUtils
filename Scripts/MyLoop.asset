@@ -170,7 +170,7 @@ MonoBehaviour:
       Data: 9|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: myro.utils.ELoopUnit, Assembly-CSharp
+      Data: myro.utils.ELoopUnit, MyUtils.Runtime
     - Name: 
       Entry: 8
       Data: 

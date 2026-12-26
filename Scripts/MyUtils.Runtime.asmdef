@@ -1,0 +1,9 @@
+{
+    "name": "MyUtils.Runtime",
+    "references": [
+        "UdonSharp.Runtime",
+        "VRC.Udon",
+        "VRC.SDKBase",
+        "VRC.SDK3"
+    ]
+}

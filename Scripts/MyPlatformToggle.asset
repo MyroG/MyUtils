@@ -62,7 +62,7 @@ MonoBehaviour:
       Data: 3|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: myro.utils.EVR, Assembly-CSharp
+      Data: myro.utils.EVR, MyUtils.Runtime
     - Name: 
       Entry: 8
       Data: 
@@ -122,7 +122,7 @@ MonoBehaviour:
       Data: 7|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: myro.utils.EPlatform, Assembly-CSharp
+      Data: myro.utils.EPlatform, MyUtils.Runtime
     - Name: 
       Entry: 8
       Data: 

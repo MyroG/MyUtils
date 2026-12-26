@@ -1,0 +1,14 @@
+{
+    "name": "MyUtils.Editor",
+    "references": [
+        "MyUtils.Runtime",
+        "UdonSharp.Editor",
+        "UdonSharp.Runtime",
+        "VRC.Udon",
+        "VRC.SDKBase",
+        "VRC.SDK3"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

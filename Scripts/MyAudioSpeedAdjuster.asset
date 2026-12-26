@@ -116,7 +116,7 @@ MonoBehaviour:
       Data: 6|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: myro.utils.EAudioSourceAttachmentMode, Assembly-CSharp
+      Data: myro.utils.EAudioSourceAttachmentMode, MyUtils.Runtime
     - Name: 
       Entry: 8
       Data: 
