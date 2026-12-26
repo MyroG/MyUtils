@@ -1,6 +1,8 @@
-# MyUtils for VRChat
+# MyUtils - A Utility library to design basic logic without coding.
 
-A collection of UdonSharp scripts I've been using over the years to avoid rewriting the same interactions for every world. Most of them share the same event and scope settings, so you can set up anything from a local mirror toggle to a persistent world setting directly in the Inspector.
+A collection of UdonSharp scripts I've been writing and using over the years to avoid rewriting the same interactions for every world. Most of them share the same event and scope settings, so you can set up anything from a local mirror toggle to a persistent world setting directly in the Inspector.
+
+The system is turing complete, meaning that you can technically implement more complex systems, although that's not something I would really recommend as it is not the most efficient way to implement logic. It's really just designed for toggles and stuff.
 
 Search for `My` in **Add Component** to find the MyUtils scripts. The [example scene](Example%20Scene/Utilities.unity) has six rows of test stations with instructions and expected results.
 
@@ -16,12 +18,14 @@ The mirror starts disabled. Each interaction toggles it for the local player. Yo
 
 ## Event settings
 
+I'll list below what each dropdown means
+
 ### Execute On
 
 | Event | When it fires |
 | --- | --- |
-| Interact | The local player interacts with the GameObject. Requires a collider. |
-| Trigger Enter / Trigger Exit | The local player enters or exits a trigger collider. |
+| Interact | The local player interacts with the GameObject. Requires a 3D Collider on the same GameObject. |
+| Trigger Enter / Trigger Exit | The local player enters or exits a trigger zone. Enable **Is Trigger** on a 3D Collider on the same GameObject as the behaviour. |
 | Trigger Enter Exit | Enter sends **On**, exit sends **Off**. |
 | Start | Once when the behaviour starts. |
 | On Enable / On Disable | The behaviour is enabled or disabled. |
@@ -42,7 +46,7 @@ The mirror starts disabled. Each interaction toggles it for the local player. Yo
 | **Instance Wide** | Syncs the on/off state across the instance. |
 | **Player Persistence** | Saves an on/off state per player across visits to the world. Components using the same **Persistence Key** subscribe to updates and apply the saved state together. |
 
-Use **Local** for one-shot actions such as **MyPlayerTeleporter**, **MyAnimatorTrigger**, **MyParticleEffectPlayer** and **MyEventSender**. They currently only execute locally.
+Use **Local** for one-shot actions such as **MyPlayerTeleporter**, **MyAnimatorTrigger**, **MyParticleSystemPlayer** and **MyEventSender**. They currently only execute locally.
 
 With **Instance Wide**, the last event wins. If two players are in a trigger zone and one leaves, the exit event can disable the target for both. Repeated **Toggle** interactions can also reapply the same state. Test shared toggles with multiple clients.
 
@@ -54,10 +58,37 @@ Components with an on/off state expose **Operation** and **On By Default**. The 
 | --- | --- |
 | Toggle | Flips the current state on each event. |
 | Set On / Set Off | Forces the same state every time. |
-| Follow Event | Uses the incoming state. For **Trigger Enter Exit**, the target is active inside the zone. |
-| Follow Event (Inverted) | Reverses the incoming state. The target is active outside the zone. |
+| Follow Event | Uses the incoming state. For **Trigger Enter Exit**, the target is active inside the zone. | TODO
+| Follow Event (Inverted) | Reverses the incoming state. The target is active outside the zone. | TODO
 
-Both **Follow Event** options are for paired events such as **Trigger Enter Exit**. The current Inspector can display mismatched operation labels for paired events. Check both directions in **Build & Test**.
+For **Trigger Enter Exit**, **On Enable Disable** and **On Became Visible Invisible**, the Inspector offers both **Follow Event** options in place of **Toggle**. A standalone **Trigger Enter** or **Trigger Exit** still offers **Toggle**. **Set On** and **Set Off** are available for all events.
+
+## Script reference
+
+Browse the [Scripts folder](Scripts) for the full collection.
+
+| Component | Action | Targets and settings |
+| --- | --- | --- |
+| MyGameObjectToggle | Show or hide objects together | One or more GameObjects |
+| MyGameObjectSwitcher | Swap between two objects | Game Object 1 appears when off, Game Object 2 when on |
+| MyMaterialToggle | Change a surface’s appearance | Mesh Renderer, off and on materials, and material slot number starting at 0 |
+| MyAnimatorParameter | Change an animation setting | Animator, exact parameter name and type, and values for numeric settings |
+| MyAnimatorTrigger | Fire an animation trigger | Animator and the exact trigger name |
+| MyAudioMuteToggle | Mute several sounds | Audio Sources that should keep playing silently |
+| MyAudioSourcePlayer | Start or stop playback | An Audio Source and replay options |
+| MyAudioLowPassFilterToggle | Make audio sound muffled | An Audio Low Pass Filter |
+| MyGameObjectTeleporter | Move an object instantly | Object to move and destination |
+| MyPlayerTeleporter | Move the local player | Destination position and rotation |
+| MyPlayerLauncher | Launch the local player | Launch velocity and whether to replace existing movement |
+| MyParticleSystemPlayer | Play particles | Particle System and optional placement settings |
+| MyGameObjectRespawner | Reset objects to their starting positions | Ordinary objects and objects with VRC Object Sync in their respective lists |
+| MyEventSender | Send a custom event immediately or after a delay | Target GameObjects, event name and optional delay in seconds or frames |
+| MyRandomEventSender | Send a custom event to one randomly selected GameObject | Target GameObjects, event name and optional delay in seconds or frames |
+| MyLoop | Repeat a local custom event while active | Target GameObjects, event name, unit and interval |
+| MyLogicGate | Combine GameObject states | Gate type, input GameObjects and output GameObjects |
+
+For objects that follow a player, look in **Scripts** for **MyBoneAttacher**, **MyTrackingDataAttacher**, or **MyPlayerCameraAttacher**. For sound that changes with movement or distance, see **MyAudioSpeedAdjuster** and **My2DAudioDistanceAdjuster**.
+
 
 ## Examples
 
@@ -67,7 +98,7 @@ You can use a single PlayerData key to drive multiple components, even on differ
 
 | Component | Execute On | Scope | Persistence Key | Target |
 | --- | --- | --- | --- | --- |
-| MyAudioToggle | Interact | Player Persistence | `ambience_enabled` | Ambient Audio Sources |
+| MyAudioMuteToggle | Interact | Player Persistence | `ambience_enabled` | Ambient Audio Sources |
 | MyGameObjectToggle | None | Player Persistence | `ambience_enabled` | Ambience indicator |
 
 Set **Operation** to **Toggle** on the audio button. When the player changes the setting, the indicator receives the same on/off value through its subscription. No **MyEventSender** or direct reference between the two components is needed. The audio keeps playing while muted.
@@ -83,6 +114,22 @@ Add **MyPlayerTeleporter** to the doorway's trigger collider. Set **Execute On**
 ### Delay a custom event
 
 On **MyEventSender**, set **Scope → Local** and choose **Delay → No Delay**, **Seconds** or **Frames**. The amount field appears for Seconds and Frames. Each trigger schedules a separate event on each target. Fractional frames round up. Zero sends immediately, so use at least **1** frame to defer an event.
+
+### Randomize a custom event
+
+Use **MyEventSender** to send to every target together. Enable **Randomize** to reveal **Probability (%)**. At **25%**, each trigger has a one-in-four chance of sending to the whole list. At **0%** nothing fires, and at **100%** every trigger fires. Leave **Randomize** off to send every time.
+
+Use **MyRandomEventSender** to pick one target per send. For example, assign three sound players and set **Event Name** to `SetOn` to play one at random. Each assigned slot has equal odds. Empty slots are skipped and the same target can be picked twice in a row.
+
+Both senders use **Local** scope. **MyRandomEventSender** picks exactly one assigned target per trigger, before any delay. Only **MyEventSender** has **Randomize** and **Probability** settings.
+
+### Repeat a custom event
+
+Add **MyLoop** to a separate GameObject. To make a lamp blink, set **Unit → Seconds**, **Interval → 0.5** and **Event Name → Toggle**. Under **Targets**, assign the GameObject holding the lamp's **MyGameObjectToggle**. Keep the loop and the toggle controller separate from the lamp they turn off.
+
+The first event fires after one interval. **Frames** rounds up to at least one frame. Each tick sends the event to every Udon behaviour on each target. Disable the loop's GameObject or a parent to stop it. If you re-enable it before the next tick, it resumes on that tick without starting a second loop.
+
+**MyLoop** uses **Synchronization Method → None**. Each receiver still follows its own scope.
 
 ### Open a door when both switches are on
 
@@ -123,7 +170,7 @@ Set **Execute On → None** on a receiver if you only want to trigger it through
 
 ### On/off methods
 
-Components derived from `AMyStatefulAction`, such as **MyGameObjectToggle** and **MyAudioToggle**, also expose these methods. They bypass **Operation** and respect the receiver's **Scope**.
+Components derived from `AMyStatefulAction`, such as **MyGameObjectToggle** and **MyAudioMuteToggle**, also expose these methods. They bypass **Operation** and respect the receiver's **Scope**.
 
 | Method | Behaviour |
 | --- | --- |
@@ -148,30 +195,6 @@ soundPlayer.SetOn();
 
 `GetComponentState()` is **protected**. A subclass of `AMyStatefulAction` can use it to read the synced state for **Instance Wide** or the locally tracked state for other scopes. External scripts and **MyEventSender** can't call it directly.
 
-## Script reference
-
-Browse the [Scripts folder](Scripts) for the full collection.
-
-| Component | Action | Targets and settings |
-| --- | --- | --- |
-| MyGameObjectToggle | Show or hide objects together | One or more GameObjects |
-| MyGameObjectSwitcher | Swap between two objects | Game Object 1 appears when off, Game Object 2 when on |
-| MyMaterialToggle | Change a surface’s appearance | Mesh Renderer, off and on materials, and material slot number starting at 0 |
-| MyAnimatorParameter | Change an animation setting | Animator, exact parameter name and type, and values for numeric settings |
-| MyAnimatorTrigger | Fire an animation trigger | Animator and the exact trigger name |
-| MyAudioToggle | Mute several sounds | Audio Sources that should keep playing silently |
-| MyAudioSourceToggle | Disable a sound and its entire object | An Audio Source on a separate object |
-| MyAudioSourcePlayer | Start or stop playback | An Audio Source and replay options |
-| MyAudioLowPassToggle | Make audio sound muffled | An Audio Low Pass Filter |
-| MyGameObjectTeleporter | Move an object instantly | Object to move and destination |
-| MyPlayerTeleporter | Move the local player | Destination position and rotation |
-| MyPlayerLauncher | Launch the local player | Launch velocity and whether to replace existing movement |
-| MyParticleEffectPlayer | Play particles | Particle System and optional placement settings |
-| MyObjectRespawner | Reset objects to their starting positions | Ordinary objects and objects with VRC Object Sync in their respective lists |
-| MyEventSender | Send a custom event immediately or after a delay | Target GameObjects, event name and optional delay in seconds or frames |
-| MyLogicGate | Combine GameObject states | Gate type, input GameObjects and output GameObjects |
-
-For objects that follow a player, look in **Scripts** for **MyBoneAttacher**, **MyTrackingDataAttacher**, or **MyPlayerCameraAttacher**. For sound that changes with movement or distance, see **MyAudioSourceVolumeBySpeedAdjuster** and **TwoDAudioVolumeByDistance**.
 
 ## Troubleshooting
 
@@ -186,9 +209,11 @@ For objects that follow a player, look in **Scripts** for **MyBoneAttacher**, **
 
 ## Tips
 
-### Disable sync for local-only behaviours
+### Synchronization Method
 
-For a purely local Udon behaviour, set **Synchronization Method** to **None** where available to avoid unnecessary networking overhead. **Scope** controls how the utility handles events. **Synchronization Method** is the Udon networking setting. Some scripts, including **MyGameObjectToggle**, enforce **Manual** in UdonSharp. In that case, leave it on **Manual** and use **Scope → Local**.
+For components with an on/off state, set **Synchronization Method** to **Manual** for **Instance Wide** or **None** for **Local** and **Player Persistence**. Saved preferences use PlayerData.
+
+MyUtils shows a warning when the settings don't match. It disappears when you correct either setting. Changing **Scope** leaves **Synchronization Method** untouched.
 
 ### Let prefabs initialize before disabling them
 

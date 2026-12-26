@@ -1,4 +1,3 @@
-using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
@@ -6,7 +5,6 @@ namespace myro.utils
 {
     public enum EAnimatorParameterType { Bool, Integer, Float }
 
-    [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
     public class MyAnimatorParameter : AMyStatefulAction
     {
         public Animator AnimatorReference;

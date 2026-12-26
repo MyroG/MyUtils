@@ -1,10 +1,8 @@
-using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
 namespace myro.utils
 {
-    [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
     public class MyGameObjectToggle : AMyStatefulAction
     {
         public GameObject[] GameObjects;

@@ -1,10 +1,8 @@
-using UdonSharp;
 using UnityEngine;
 using VRC.SDKBase;
 
 namespace myro.utils
 {
-    [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
     public class MyGameObjectSwitcher : AMyStatefulAction
     {
         [Tooltip("Active when state is off.")] public GameObject GameObject1;

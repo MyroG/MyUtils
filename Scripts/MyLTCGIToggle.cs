@@ -8,52 +8,15 @@ using VRC.Udon;
 namespace myro.utils
 {
 
-	public class MyLTCGIToggle : AMyEvents
+	public class MyLTCGIToggle : AMyStatefulAction
 	{
-		#if LTCGI
-		public EDefaultState DefaultState;
+#if LTCGI
 		public LTCGI_UdonAdapter LTCGI_ControllerInstance;
 
-		protected override void Execute(EEventName eventName)
+		protected override void Execute(bool state)
 		{
-			if (eventName == EEventName.OnPlayerTriggerEnter)
-			{
-				SetState(true);
-			}
-			else if (eventName == EEventName.OnPlayerTriggerExit)
-			{
-				SetState(false);
-			}
-			else
-			{
-				if (LTCGI_ControllerInstance)
-					SetState(!LTCGI_ControllerInstance._GetGlobalState());
-			}
-		}
-
-		protected override void OnInit()
-		{
-			
-		}
-
-		//LTCGI needs to be toggled later
-		protected override void OnInitLate()
-		{
-			if (DefaultState == EDefaultState.OnByDefault)
-			{
-				SetState(true);
-			}
-			else if (DefaultState == EDefaultState.OffByDefault)
-			{
-				SetState(false);
-			}
-		}
-
-		private void SetState(bool enabled)
-		{
-			Debug.Log($"SetState {enabled}");
 			if (LTCGI_ControllerInstance)
-				LTCGI_ControllerInstance._SetGlobalState(enabled);
+				LTCGI_ControllerInstance._SetGlobalState(state);
 		}
 #endif
 	}

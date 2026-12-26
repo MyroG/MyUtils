@@ -1,0 +1,54 @@
+---
+layout: default
+title: Event settings
+nav_order: 3
+---
+
+# Event settings
+
+**Execute On** selects the event. **Scope** determines who sees the result. **Operation** determines how a stateful component responds.
+
+## Execute On
+
+| Event | When it fires |
+| --- | --- |
+| Interact | The local player interacts with the GameObject. Requires a 3D Collider on the same GameObject. |
+| Trigger Enter / Trigger Exit | The local player enters or exits a trigger zone. Enable **Is Trigger** on a 3D Collider on the same GameObject as the behaviour. |
+| Trigger Enter Exit | Enter sends **On**, exit sends **Off**. |
+| Start | Once when the behaviour starts. |
+| On Enable / On Disable | The behaviour is enabled or disabled. |
+| On Enable Disable | Enable sends **On**, disable sends **Off**. |
+| Player Joined | Fires only when the local player joins the instance. |
+| Player Respawn / Avatar Changed | The local player respawns or changes avatar. |
+| On Became Visible / On Became Invisible | The Renderer becomes visible or invisible. |
+| On Became Visible Invisible | Visible sends **On**, invisible sends **Off**. |
+| None | No automatic event. Useful for receiving a custom event named `Trigger` or subscribing to a persistence key. |
+
+**Visibility events require a Renderer on the same GameObject as the Udon behaviour.** If the mesh is on a child, put the script on that child. A Renderer on a target in the **Game Objects** list won't trigger these events.
+
+## Scope
+
+| Scope | Behaviour |
+| --- | --- |
+| **Local** | Only affects the local player. |
+| **Instance Wide** | Syncs the on/off state across the instance. |
+| **Player Persistence** | Saves an on/off state per player across visits to the world. Components using the same **Persistence Key** subscribe to updates and apply the saved state together. |
+
+Use **Local** for one-shot actions such as **MyPlayerTeleporter**, **MyAnimatorTrigger**, **MyParticleSystemPlayer** and **MyEventSender**. They currently only execute locally.
+
+With **Instance Wide**, the last event wins. If two players are in a trigger zone and one leaves, the exit event can disable the target for both. Repeated **Toggle** interactions can also reapply the same state. Test shared toggles with multiple clients.
+
+## Operation
+
+Components with an on/off state expose **Operation** and **On By Default**. The initial state applies even when **Execute On** is **None** in Local scope.
+
+| Operation | Behaviour |
+| --- | --- |
+| Toggle | Flips the current state on each event. |
+| Set On / Set Off | Forces the same state every time. |
+| Follow Event | Uses the incoming state. For **Trigger Enter Exit**, the target is active inside the zone. |
+| Follow Event (Inverted) | Reverses the incoming state. The target is active outside the zone. |
+
+For **Trigger Enter Exit**, **On Enable Disable** and **On Became Visible Invisible**, the Inspector offers both **Follow Event** options in place of **Toggle**. A standalone **Trigger Enter** or **Trigger Exit** still offers **Toggle**. **Set On** and **Set Off** are available for all events.
+
+See [Tips]({% link tips.md %}) for synchronization settings and prefab initialization.

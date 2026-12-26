@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UdonSharpEditor;
-using PortMidi;
+using VRC.SDKBase;
 
 namespace myro.utils
 {
@@ -12,12 +12,15 @@ namespace myro.utils
 		{
 			"m_Script",
 			"EventType",
+
 			"SyncMode",
 			"PersistenceKey",
 			"Operation",
 			"DefaultState",
 			"Delay",
 			"DelayAmount",
+			"Randomize",
+			"Probability",
 			"_networkState",
 			"_isPersistenceReady",
 			"_isInitialized",
@@ -34,12 +37,58 @@ namespace myro.utils
 			DrawEventSettings();
 			DrawStateSettings();
 			DrawWarnings();
-			if (target is MyEventSender)
+			if (target is AMyEventSender)
 				DrawDelay();
+			if (target is MyEventSender)
+			{
+				var randomize = serializedObject.FindProperty("Randomize");
+				EditorGUILayout.PropertyField(randomize, new GUIContent("Randomize", "Roll once per trigger to decide whether to send."));
+				if (randomize.boolValue)
+					EditorGUILayout.PropertyField(serializedObject.FindProperty("Probability"), new GUIContent("Probability (%)"));
+			}
 			DrawTargets();
 			ValidateTargets();
 
 			serializedObject.ApplyModifiedProperties();
+		}
+
+		private static string GetSyncWarning(ESyncMode scope, Networking.SyncType method)
+		{
+			var expected = scope == ESyncMode.InstanceWide ? Networking.SyncType.Manual : Networking.SyncType.None;
+			if (method == expected) return null;
+
+			return $"Set Synchronization Method to [{expected}] for {ObjectNames.NicifyVariableName(scope.ToString())} scope.";
+		}
+
+		private static string GetEventError(GameObject owner, EEventType type)
+		{
+			switch (type)
+			{
+				case EEventType.Interact:
+					return owner.GetComponent<Collider>() == null
+						? "Interact needs a Collider on this GameObject. Add a Box Collider or another 3D Collider."
+						: null;
+
+				case EEventType.TriggerEnter:
+				case EEventType.TriggerExit:
+				case EEventType.TriggerEnterExit:
+					var colliders = owner.GetComponents<Collider>();
+					if (colliders.Length == 0)
+						return "Add a 3D Collider to this GameObject and enable [Is Trigger].";
+					foreach (var collider in colliders)
+						if (collider.isTrigger) return null;
+					return "Enable [Is Trigger] on at least one Collider on this GameObject.";
+
+				case EEventType.OnBecameVisible:
+				case EEventType.OnBecameInvisible:
+				case EEventType.OnBecameVisibleInvisible:
+					return owner.GetComponent<Renderer>() == null
+						? "Visibility events need a Renderer on this GameObject. Move the behaviour to the object with the Renderer."
+						: null;
+
+				default:
+					return null;
+			}
 		}
 
 		private void DrawEventSettings()
@@ -49,12 +98,45 @@ namespace myro.utils
 			var key = serializedObject.FindProperty("PersistenceKey");
 
 			EditorGUILayout.LabelField("Event", EditorStyles.boldLabel);
+			EditorGUI.BeginChangeCheck();
 
 			EditorGUILayout.PropertyField(
 				eventType, new GUIContent("Execute On"));
+			if (EditorGUI.EndChangeCheck())
+			{
+				var operation = serializedObject.FindProperty("Operation");
+				if (operation != null)
+				{
+					bool paired = IsPairedEvent((EEventType)eventType.intValue);
+					var options = paired ? PairedOperations : SingleOperations;
+					if (System.Array.IndexOf(options, operation.intValue) < 0)
+						operation.intValue = options[0];
+				}
+			}
+
+			var error = GetEventError(((AMyEvents)target).gameObject, (EEventType)eventType.intValue);
+			if (error != null)
+				EditorGUILayout.HelpBox(error, MessageType.Error);
 
 			EditorGUILayout.PropertyField(
 				syncMode, new GUIContent("Scope"));
+
+			if (target is AMyAction && (ESyncMode)syncMode.intValue != ESyncMode.Local)
+			{
+				EditorGUILayout.HelpBox("Set Scope to Local. This action ignores events in other scopes.", MessageType.Error);
+				return;
+			}
+
+			if (target is AMyStatefulAction action)
+			{
+				var backing = UdonSharpEditorUtility.GetBackingUdonBehaviour(action);
+				if (backing != null)
+				{
+					var warning = GetSyncWarning((ESyncMode)syncMode.intValue, backing.SyncMethod);
+					if (warning != null)
+						EditorGUILayout.HelpBox(warning, MessageType.Warning);
+				}
+			}
 
 			if ((ESyncMode)syncMode.intValue == ESyncMode.PlayerPersistence)
 			{
@@ -70,6 +152,18 @@ namespace myro.utils
 			}
 		}
 
+		private static readonly string[] PairedLabels = { "Follow Event", "Follow Event (Inverted)", "Set On", "Set Off" };
+		private static readonly int[] PairedOperations =
+		{
+			(int)EStateOperation.FollowEvent, (int)EStateOperation.FollowEventInverted,
+			(int)EStateOperation.SetOn, (int)EStateOperation.SetOff
+		};
+		private static readonly string[] SingleLabels = { "Toggle", "Set On", "Set Off" };
+		private static readonly int[] SingleOperations =
+		{
+			(int)EStateOperation.Toggle, (int)EStateOperation.SetOn, (int)EStateOperation.SetOff
+		};
+
 		private void DrawStateSettings()
 		{
 			var operation = serializedObject.FindProperty("Operation");
@@ -82,38 +176,19 @@ namespace myro.utils
 				.FindProperty("EventType").intValue;
 
 			bool paired = IsPairedEvent(eventType);
-
-			string[] labels = paired
-				? new[] { "Toggle", "Set On", "Set Off", "Follow Event", "Follow Event (Inverted)" }
-				: new[] { "Toggle", "Set On", "Set Off" };
-
-			int[] values = paired
-				? new[]
-				{
-					(int)EStateOperation.FollowEvent,
-					(int)EStateOperation.FollowEventInverted,
-					(int)EStateOperation.SetOn,
-					(int)EStateOperation.SetOff
-				}
-				: new[]
-				{
-					(int)EStateOperation.Toggle,
-					(int)EStateOperation.SetOn,
-					(int)EStateOperation.SetOff
-				};
+			var options = paired ? PairedOperations : SingleOperations;
 
 			EditorGUI.BeginChangeCheck();
-
-			int selected = EditorGUILayout.IntPopup( "Operation", operation.intValue, labels, values);
-
+			int selected = EditorGUILayout.IntPopup("Operation", operation.intValue,
+				paired ? PairedLabels : SingleLabels, options);
 			if (EditorGUI.EndChangeCheck())
 				operation.intValue = selected;
 
-			if (!paired &&
-				operation.intValue == (int)EStateOperation.FollowEvent)
-			{
-				EditorGUILayout.HelpBox( "Follow Event requires a paired event.", MessageType.Warning);
-			}
+			if (System.Array.IndexOf(options, operation.intValue) < 0)
+				EditorGUILayout.HelpBox(paired
+					? "Toggle is still saved. Choose Follow Event to match the incoming state, or select another operation."
+					: "The saved operation requires a paired event. Choose Toggle, Set On or Set Off.",
+					MessageType.Warning);
 
 			if (defaultState != null)
 			{
@@ -133,7 +208,7 @@ namespace myro.utils
 			var syncMode = (ESyncMode)serializedObject
 				.FindProperty("SyncMode").intValue;
 
-			if (syncMode != ESyncMode.InstanceWide)
+			if (target is AMyAction || syncMode != ESyncMode.InstanceWide)
 				return;
 
 			if (eventType == EEventType.TriggerEnterExit ||
@@ -145,14 +220,6 @@ namespace myro.utils
 					"This instance-wide behaviour is driven by individual " +
 					"players' local events. The last event wins; " +
 					"this is not an occupancy counter.",
-					MessageType.Warning);
-			}
-
-			if (target is MyPlayerTeleporter)
-			{
-				EditorGUILayout.HelpBox(
-					"Instance-wide execution teleports every current " +
-					"player to the destination.",
 					MessageType.Warning);
 			}
 		}
@@ -217,6 +284,10 @@ namespace myro.utils
 			CheckReference("TeleportLocation");
 			CheckReference("GameObjectToTeleport");
 			CheckReference("AnimatorReference");
+			CheckReference("AudioSourceInstance");
+			CheckReference("LowPass");
+			CheckReference("ParticleSystem");
+			CheckReference("Renderer");
 			CheckReference("GameObject1");
 			CheckReference("GameObject2");
 

@@ -1,0 +1,21 @@
+title: MyUtils
+description: UdonSharp components for building interactions in VRChat worlds.
+url: https://myrog.github.io
+baseurl: /Myrop-Udon-dump
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+search_enabled: true
+heading_anchors: true
+aux_links:
+  MyUtils on GitHub:
+    - https://github.com/MyroG/Myrop-Udon-dump
+back_to_top: true
+back_to_top_text: Back to top
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - "*.meta"
+  - "**/*.meta"

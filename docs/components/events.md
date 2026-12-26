@@ -1,0 +1,62 @@
+---
+layout: default
+title: Events and logic
+parent: Script reference
+nav_order: 9
+---
+
+# Events and logic
+
+[MyEventSender](#myeventsender) · [MyRandomEventSender](#myrandomeventsender) · [MyLoop](#myloop) · [MyLogicGate](#mylogicgate)
+
+## [MyEventSender](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyEventSender.cs)
+
+Sends a custom event to every assigned GameObject. Use **Scope → Local**.
+
+- **Targets** — Assign the GameObjects holding the receiving Udon behaviours. Each behaviour on each target receives the event.
+- **Event Name** — The exact method name without parentheses. The default is `Trigger`. Use `SetOff`, for example, to turn off a mirror when the player leaves a room.
+- **Delay** — Choose **No Delay** for immediate delivery, **Seconds** for a timed delay or **Frames** to wait a number of frames.
+- **Seconds** or **Frames** — Appears when you select a delay. Zero sends immediately. Fractional frame counts round up.
+- **Randomize** — Makes one roll for the entire target list each time the sender fires.
+- **Probability (%)** — Appears when **Randomize** is enabled. At `25`, there's a one-in-four chance that all targets receive the event. Otherwise none do.
+
+[Delay an event]({% link examples/delay.md %}) · [Browse callable methods]({% link public-api.md %})
+
+## [MyRandomEventSender](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyRandomEventSender.cs)
+
+Picks one GameObject per trigger. Use **Scope → Local**.
+
+- **Targets** — Each assigned slot has equal odds. Empty slots are skipped. The same target can be picked twice in a row.
+- **Event Name** — The custom event sent to every Udon behaviour on the chosen GameObject. For example, send `SetOn` to one of three sound players.
+- **Delay** — Choose **No Delay**, **Seconds** or **Frames**. The sender picks the target before the delay starts.
+- **Seconds** or **Frames** — How long to wait before delivery. Zero sends immediately and fractional frame counts round up.
+
+[Compare the two randomization options]({% link examples/random.md %})
+
+## [MyLoop](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyLoop.cs)
+
+Repeats a local event while the GameObject is active. The first event fires after one interval. Disable the loop's GameObject to stop it.
+
+- **Targets** — Every Udon behaviour on these GameObjects receives each tick.
+- **Event Name** — The method to call each time. Use `Toggle` on a **MyGameObjectToggle** controller to blink a lamp.
+- **Unit** — Choose **Seconds** for elapsed time or **Frames** for a frame count.
+- **Event Timing** — **Update** runs the tick during the regular update phase. Choose **Late Update** to run it after the frame's regular updates.
+- **Interval** — The wait between ticks. Use `1` with **Seconds** to toggle once per second. Frame counts round up to at least one frame.
+
+[Make a lamp blink]({% link examples/loop.md %})
+
+## [MyLogicGate](https://github.com/MyroG/Myrop-Udon-dump/blob/master/Scripts/MyLogicGate.cs)
+
+Checks which GameObjects are active and applies the result to every output. Use **Scope → Local**. Send `Trigger` whenever an input changes so the gate checks again.
+
+- **Gate** — Select the rule that turns the outputs on.
+  - **AND** requires all inputs to be active. **OR** requires at least one.
+  - **NAND** turns on if any input is inactive. **NOR** turns on if all inputs are inactive.
+  - **XOR** turns on for an odd number of active inputs. **XNOR** turns on for an even number, including zero.
+  - **NOT** takes exactly one input and turns on when that input is inactive.
+  - **Exactly**, **At Least** and **At Most** compare the active input count with **Threshold**.
+- **Threshold** — Appears for the three counting rules. For example, **At Least** with a threshold of `2` requires two or more active inputs.
+- **Inputs** — A GameObject counts as active only if its parents are also active. If any slot is empty, the gate leaves the outputs unchanged.
+- **Outputs** — The GameObjects to activate when the rule passes and deactivate when it fails.
+
+[Build a two-switch door]({% link examples/door.md %}) · [Count active inputs]({% link examples/count.md %})
