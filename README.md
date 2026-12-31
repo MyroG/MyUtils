@@ -4,7 +4,7 @@
   <img alt="MyUtils logo" src="docs/img/logo-dark.png" width="280">
 </picture>
 
-# MyUtils - A utility library to design basic logic without coding.
+# MyUtils - A utility library for VRChat worlds to design basic logic without coding.
 
 [![Watch the MyUtils Quickstart video on YouTube](https://i.ytimg.com/vi/Pb10lnsyl4M/maxresdefault.jpg)](https://youtu.be/Pb10lnsyl4M)
 

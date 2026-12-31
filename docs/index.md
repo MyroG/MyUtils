@@ -6,7 +6,7 @@ nav_order: 1
 
 <img src="{{ '/img/logo.png' | relative_url }}" alt="MyUtils logo" style="filter: invert(100%); width: 280px; max-width: 100%; height: auto;">
 
-# MyUtils
+# MyUtils - A utility library for VRChat worlds to design basic logic without coding.
 
 <iframe src="https://www.youtube-nocookie.com/embed/Pb10lnsyl4M" title="MyUtils Quickstart video" style="display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0;" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 
