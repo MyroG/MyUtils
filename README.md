@@ -6,7 +6,7 @@
 
 # MyUtils - A utility library to design basic logic without coding.
 
-**[Quickstart video](https://youtu.be/Jlf7uQNPQ-0)**
+[![Watch the MyUtils Quickstart video on YouTube](https://i.ytimg.com/vi/Pb10lnsyl4M/maxresdefault.jpg)](https://youtu.be/Pb10lnsyl4M)
 
 **[Full documentation](https://myrog.github.io/MyUtils/)**
 

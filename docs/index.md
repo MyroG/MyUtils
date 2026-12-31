@@ -8,7 +8,9 @@ nav_order: 1
 
 # MyUtils
 
-**[Quickstart video](https://youtu.be/Pb10lnsyl4M)**
+<iframe src="https://www.youtube-nocookie.com/embed/Pb10lnsyl4M" title="MyUtils Quickstart video" style="display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0;" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+[Watch on YouTube](https://youtu.be/Pb10lnsyl4M)
 
 A collection of components allowing you to implement basic interactions and functionalities, from basic toggles to basic logic. Search for `My` in **Add Component** to find them in Unity.
 
