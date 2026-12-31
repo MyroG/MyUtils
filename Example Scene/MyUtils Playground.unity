@@ -9039,7 +9039,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 211661238}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 329726954}
   EventName: SetOn
@@ -10265,7 +10264,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &245842550
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -10314,7 +10313,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 245842550}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 72072356}
   EventName: Trigger
@@ -11457,11 +11455,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6865954084467396399, guid: a746fbf7ed9d34f41ba26824fb79f007,
-        type: 3}
-      propertyPath: _syncMethod
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 27901249443429043, guid: a746fbf7ed9d34f41ba26824fb79f007,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -17197,6 +17190,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6848228118001678769, guid: a746fbf7ed9d34f41ba26824fb79f007,
         type: 3}
+    - target: {fileID: 6865954084467396399, guid: a746fbf7ed9d34f41ba26824fb79f007,
+        type: 3}
+      propertyPath: _syncMethod
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6876567875030699884, guid: a746fbf7ed9d34f41ba26824fb79f007,
         type: 3}
       propertyPath: serializationData.Prefab
@@ -21541,7 +21539,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 398028122}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 789369134}
   - {fileID: 1640685352}
@@ -23741,7 +23738,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 468461224}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 1771584257}
   - {fileID: 47706397}
@@ -26499,7 +26495,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 578120053}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 9
   Threshold: 2
   Inputs:
@@ -26744,7 +26739,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 601141591}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 857546388}
   EventName: Trigger
@@ -29055,7 +29049,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 684114988}
   EventType: 8
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 401948956}
   EventName: SetOff
@@ -30717,7 +30710,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 755471722}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 0
   Threshold: 2
   Inputs:
@@ -31008,7 +31000,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 759770573}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 755471721}
   - {fileID: 937674008}
@@ -31741,7 +31732,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 789369135}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 7
   Threshold: 2
   Inputs:
@@ -32023,9 +32013,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 799644288}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
-  Operation: 0
-  DefaultState: 0
   _allGameObjects:
   - {fileID: 2048578036}
   _syncedObjects: []
@@ -33469,7 +33456,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 857546389}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 9
   Threshold: 2
   Inputs:
@@ -34881,7 +34867,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 901861486}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 857546388}
   EventName: Trigger
@@ -36066,7 +36051,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 937674009}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 1
   Threshold: 2
   Inputs:
@@ -36691,7 +36675,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 951839822}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Velocity: {x: 0, y: 4, z: 0}
   ReplaceVelocity: 1
 --- !u!1 &953619837 stripped
@@ -37506,7 +37489,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 982594254}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 789369134}
   - {fileID: 1640685352}
@@ -39106,7 +39088,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1024252107}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 2
   Threshold: 2
   Inputs:
@@ -42095,7 +42076,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1141313765}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 789369134}
   - {fileID: 1640685352}
@@ -44354,7 +44334,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1217913466}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   TeleportLocation: {fileID: 1663925587}
   GameObjectToTeleport: {fileID: 2048578036}
 --- !u!1 &1223018378
@@ -45460,7 +45439,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1244079239}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 401948956}
   EventName: Trigger
@@ -49065,7 +49043,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1351664747}
   EventType: 0
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 1134912691}
   - {fileID: 39651646}
@@ -52911,7 +52888,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1504269227}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 72072356}
   EventName: Trigger
@@ -56243,7 +56219,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1618714871}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 72072356}
   EventName: Trigger
@@ -56336,7 +56311,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1621507454}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 755471721}
   - {fileID: 937674008}
@@ -57086,7 +57060,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1640685353}
   EventType: 1
   SyncMode: 0
-  PersistenceKey: 
   Gate: 8
   Threshold: 2
   Inputs:
@@ -92232,7 +92205,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1918238726}
   EventType: 8
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 329726954}
   EventName: SetOff
@@ -93709,7 +93681,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1958340363}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   ParticleSystem: {fileID: 135393436}
   PlaceParticleSystemOnPlayer: 0
   PositionOverride: {fileID: 0}
@@ -94179,7 +94150,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 1974983685}
   EventType: 5
   SyncMode: 0
-  PersistenceKey: 
   TeleportLocation: {fileID: 22003403}
 --- !u!1 &1976299548 stripped
 GameObject:
@@ -98980,7 +98950,6 @@ MonoBehaviour:
   _udonSharpBackingUdonBehaviour: {fileID: 2135049552}
   EventType: 10
   SyncMode: 0
-  PersistenceKey: 
   Targets:
   - {fileID: 857546388}
   EventName: Trigger
